@@ -21,7 +21,7 @@ export const about = {
   alt: "Ezra Rahmaditya",
   caption: "",
   title: "Hi, I'm Ezra",
-  text: "Mahasiswa Teknik Informatika semester 5 di Budi Luhur University. Berfokus pada pembelajaran dan pendewasaan diri. Portofolio ini menampilkan proyek dan kontribusi saya sebagai anak perkuliahan di dunia teknologi.",
+  text: "Mahasiswa Teknik Informatika semester 5 mengambil peminatan ML di Budi Luhur University. Berfokus pada pembelajaran dan pendewasaan diri. Portofolio ini menampilkan proyek dan kontribusi saya sebagai anak perkuliahan di dunia teknologi.",
   quote: "", 
   cite: "",
 };
