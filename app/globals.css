@@ -162,8 +162,9 @@ html{scroll-snap-type:y mandatory}
 .prev:active:not(:disabled) svg{transform:translateX(-2px)}
 .next:active:not(:disabled) svg{transform:translateX(2px)}
 .tg:active svg{transform:scale(.85)}
-.pmain.anim .pinfo,.pmain.anim .ph,.pmain.anim figcaption{animation:slide .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes slide{from{opacity:0;transform:translateX(var(--dx,24px))}}
+.pmain.anim .pinfo,.pmain.anim .ph,.pmain.anim figcaption{animation:slide .4s ease}
+@keyframes slide{from{opacity:0}}
+.pmain .pinfo,.pmain .ph,.pmain figcaption{transition:opacity .18s ease}.pmain.out .pinfo,.pmain.out .ph,.pmain.out figcaption{opacity:0}
 @media(prefers-reduced-motion:reduce){.pmain.anim .pinfo,.pmain.anim .ph,.pmain.anim figcaption{animation:none}}
 .nb{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(#868686e8,#5e5e5ee8)}
 .lg{display:block;height:34px;width:auto;overflow:visible}
