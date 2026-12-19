@@ -43,8 +43,13 @@ export function initSite() {
    $('#ptags').innerHTML=p?p.t.map(x=>`<span class="tag">${x}</span>`).join(''):'';
    $('#pgo').style.display=p?'':'none';if(!p)$('#pimg').classList.remove('on');
    if(p){const img=$<HTMLImageElement>('#pimg');$<HTMLAnchorElement>('#pgo').href=p.u;img.alt=p.n;img.onload=()=>img.classList.add('on');img.onerror=()=>img.classList.remove('on');img.src=p.i;$('#pcap').textContent=`${p.n} (${p.t.join(' / ')}) - ${p.y}`;$('#pdate').textContent=p.y}else{$('#pcap').textContent='';$('#pdate').textContent=''}
-   dots($('#pdots'),list.length,i,k=>{$('.pmain').style.setProperty('--dx',k>i?'28px':'-28px');i=k;show()},list.map(x=>x.i))}
+   dots($('#pdots'),list.length,i,to,list.map(x=>x.i))}
 
+
+  // fade keluar lalu masuk saat ganti project
+  let fading=0;
+  function to(k:number){if(fading||k===i||k<0||k>=list.length)return;fading=1;const m=$('.pmain');m.classList.add('out');
+   setTimeout(()=>{m.classList.remove('out');if(k<list.length)i=k;show();fading=0},matchMedia('(prefers-reduced-motion:reduce)').matches?0:180)}
 
   const SO=['Urutan asli','Nama A-Z','Nama Z-A'];
   $('#sort').onclick=e=>{so=(so+1)%3;const b=e.currentTarget as HTMLElement;b.dataset.s=String(so);b.title=SO[so];b.setAttribute('aria-label',SO[so]);filt()};
@@ -61,7 +66,7 @@ export function initSite() {
   showN();
 
   // geser project: wheel/trackpad (desktop) dan swipe (mobile)
-  function go(d:number){const k=i+d;if(k<0||k>=list.length)return;i=k;$('.pmain').style.setProperty('--dx',d>0?'28px':'-28px');show()}
+  function go(d:number){to(i+d)}
   let armed=1,acc=0,minM=0,lastT=0,lastH=0,lastDir=0,lastSl=0;
   $('.proj').addEventListener('wheel',(e:WheelEvent)=>{
    const now=performance.now(),hz=Math.abs(e.deltaX)>Math.abs(e.deltaY);
@@ -126,7 +131,7 @@ export function initSite() {
    cs.forEach(o=>{if(o.d?!o.v:cover)return;
     const c=o.c,rgb=o.d?'255,255,255':'0,0,0';c.clearRect(0,0,W,H);
     c.lineWidth=1.2;c.strokeStyle=`rgba(${rgb},${o.d?.07:.11})`;c.stroke(pa);
-    if(a>.01){const gr=c.createRadialGradient(gx,gy,0,gx,gy,o.d?160:220),pk=(o.d?.11:.16)*a;(o.d?[[0,1],[.25,.74],[.5,.3],[.75,.07],[1,0]]:[[0,1],[.25,.69],[.5,.22],[.75,.03],[1,0]]).forEach(([t,v])=>gr.addColorStop(t,`rgba(${rgb},${pk*v})`));c.strokeStyle=gr;c.lineWidth=o.d?3:3;c.stroke(pa)}})}
+    if(a>.01){const gr=c.createRadialGradient(gx,gy,0,gx,gy,o.d?150:220),pk=(o.d?.11:.16)*a;(o.d?[[0,1],[.25,.74],[.5,.3],[.75,.07],[1,0]]:[[0,1],[.25,.69],[.5,.22],[.75,.03],[1,0]]).forEach(([t,v])=>gr.addColorStop(t,`rgba(${rgb},${pk*v})`));c.strokeStyle=gr;c.lineWidth=o.d?2:3;c.stroke(pa)}})}
   (function loop(){cx+=(mx-cx)*.12;cy+=(my-cy)*.12;lx+=(mx-lx)*.4;ly+=(my-ly)*.4;rx+=(tRx-rx)*.07;ry+=(tRy-ry)*.07;a+=(ta-a)*.08;
    const now=performance.now(),moving=Math.abs(mx-cx)+Math.abs(my-cy)>.5||Math.abs(mx-lx)+Math.abs(my-ly)>.5||Math.abs(a-ta)>.002||Math.abs(tRx-rx)+Math.abs(tRy-ry)>5e-4;
    if(dirty||!RM&&(moving||now-lastD>33)){draw();dirty=0;lastD=now}
