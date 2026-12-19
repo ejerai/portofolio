@@ -20,23 +20,29 @@ export function initSite() {
     el.append(b)}}
 
   let list:Project[]=[],i=0,so=0;
-  function dd(el:Sel,def:string,all:string,items:string[],cb:()=>void){let v='';const b=el.querySelector('button')!,u=el.querySelector('ul')!;
-   u.innerHTML=[['',all],...items.map(x=>[x,x])].map(([k,t])=>`<li data-v="${k}">${t}</li>`).join('');
-   const set=(x:string)=>{v=x;b.textContent=x||def;u.querySelectorAll('li').forEach(l=>l.classList.toggle('on',(l as HTMLElement).dataset.v==x))};
+  function dd(el:Sel,def:string,all:string,cb:()=>void){let v='';const b=el.querySelector('button')!,u=el.querySelector('ul')!;
+   const mark=()=>u.querySelectorAll('li').forEach(l=>l.classList.toggle('on',(l as HTMLElement).dataset.v==v));
+   const set=(x:string)=>{v=x;b.textContent=x||def;mark()};
    Object.defineProperty(el,'value',{get:()=>v,set});
    b.onclick=e=>{e.stopPropagation();const o=!el.classList.contains('open');closeDD();el.classList.toggle('open',o)};
-   u.onclick=e=>{const l=(e.target as HTMLElement).closest('li');if(l){set(l.dataset.v!);el.classList.remove('open');cb()}};set('')}
+   u.onclick=e=>{const l=(e.target as HTMLElement).closest('li');if(l){set(l.dataset.v!);el.classList.remove('open');cb()}};
+   // isi ulang opsi, reset jika pilihan tidak valid
+   return (xs:string[])=>{u.innerHTML=[['',all],...xs.map(x=>[x,x])].map(([k,t])=>`<li data-v="${k}">${t}</li>`).join('');set(xs.includes(v)?v:'')}}
   const closeDD=()=>document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open'));
   document.addEventListener('click',closeDD);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
-  dd($<Sel>('#plat'),'Platform','All Platforms',[...new Set(P.map(p=>p.t[0]))],()=>filt());
-  dd($<Sel>('#stk'),'Stack','All Stacks',[...new Set(P.flatMap(p=>p.t.slice(1)))].sort(),()=>filt());
-  function filt(){list=P.filter(p=>(!$<Sel>('#plat').value||p.t[0]==$<Sel>('#plat').value)&&(!$<Sel>('#stk').value||p.t.includes($<Sel>('#stk').value)));if(so)list.sort((x,y)=>(so==1?1:-1)*x.n.localeCompare(y.n));i=0;show()}
+  const plat=$<Sel>('#plat'),stk=$<Sel>('#stk');
+  const fillP=dd(plat,'Platform','All Platforms',()=>filt()),fillS=dd(stk,'Stack','All Stacks',()=>filt());
+  function filt(){
+   // opsi dropdown hanya yang punya project
+   fillP([...new Set(P.filter(p=>!stk.value||p.t.includes(stk.value)).map(p=>p.t[0]))]);
+   fillS([...new Set(P.filter(p=>!plat.value||p.t[0]===plat.value).flatMap(p=>p.t.slice(1)))].sort());
+   list=P.filter(p=>(!plat.value||p.t[0]===plat.value)&&(!stk.value||p.t.includes(stk.value)));if(so)list.sort((x,y)=>(so==1?1:-1)*x.n.localeCompare(y.n));i=0;show()}
   function show(){const p=list[i],m=$('.pmain');m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim');$<HTMLButtonElement>('#pprev').disabled=i<=0;$<HTMLButtonElement>('#pnext').disabled=i>=list.length-1;$('#cnt').textContent=list.length?`${i+1}/${list.length}`:'0/0';
    $('#pname').textContent=p?p.n:'Tidak ada project';$('#pdesc').textContent=p?p.d:'Ubah filter untuk melihat project lain.';
    $('#ptags').innerHTML=p?p.t.map(x=>`<span class="tag">${x}</span>`).join(''):'';
    $('#pgo').style.display=p?'':'none';if(!p)$('#pimg').classList.remove('on');
-   if(p){const img=$<HTMLImageElement>('#pimg');$<HTMLAnchorElement>('#pgo').href=p.u;img.alt=p.n;img.onload=()=>img.classList.add('on');img.onerror=()=>img.classList.remove('on');img.src=p.i;$('#pcap').textContent=`${p.n} (${p.t.join(' / ')}) - ${p.y}`;$('#pdate').textContent=p.y}
+   if(p){const img=$<HTMLImageElement>('#pimg');$<HTMLAnchorElement>('#pgo').href=p.u;img.alt=p.n;img.onload=()=>img.classList.add('on');img.onerror=()=>img.classList.remove('on');img.src=p.i;$('#pcap').textContent=`${p.n} (${p.t.join(' / ')}) - ${p.y}`;$('#pdate').textContent=p.y}else{$('#pcap').textContent='';$('#pdate').textContent=''}
    dots($('#pdots'),list.length,i,k=>{$('.pmain').style.setProperty('--dx',k>i?'28px':'-28px');i=k;show()},list.map(x=>x.i))}
 
 
