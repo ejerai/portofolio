@@ -162,9 +162,9 @@ html{scroll-snap-type:y mandatory}
 .prev:active:not(:disabled) svg{transform:translateX(-2px)}
 .next:active:not(:disabled) svg{transform:translateX(2px)}
 .tg:active svg{transform:scale(.85)}
-.pmain.anim .pinfo,.pmain.anim .ph,.pmain.anim figcaption{animation:slide .4s ease}
-@keyframes slide{from{opacity:0}}
-.pmain .pinfo,.pmain .ph,.pmain figcaption{transition:opacity .18s ease}.pmain.out .pinfo,.pmain.out .ph,.pmain.out figcaption{opacity:0}
+.pmain.anim .pinfo,.pmain.anim .ph,.pmain.anim figcaption{animation:slide .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes slide{from{opacity:0;transform:translateX(var(--dx,24px))}}
+.pmain .pinfo,.pmain .ph,.pmain figcaption{transition:opacity .2s ease-in,transform .2s ease-in}.pmain.out .pinfo,.pmain.out .ph,.pmain.out figcaption{opacity:0;transform:translateX(var(--ox,-24px))}
 @media(prefers-reduced-motion:reduce){.pmain.anim .pinfo,.pmain.anim .ph,.pmain.anim figcaption{animation:none}}
 .nb{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(#868686e8,#5e5e5ee8)}
 .lg{display:block;height:34px;width:auto;overflow:visible}
@@ -286,3 +286,43 @@ cite{color:#5f5f5f;margin-top:6px}}
  animation:sbsway 7s ease-in-out .8s infinite}
 @keyframes sbsway{0%,100%{transform:translate(-50%,-50%) rotateY(0) scale(.964)}25%{transform:translate(-50%,-50%) rotateY(38deg) scale(.964)}75%{transform:translate(-50%,-50%) rotateY(-38deg) scale(.964)}}
 @media(prefers-reduced-motion:reduce){.stack .sb:hover svg,.stack .sb:focus-visible svg{transform:translate(-50%,-50%) scale(.85);animation:none}}
+
+/* rapikan tampilan mobile */
+@media(max-width:800px){
+.about,.what,.news{padding-top:100px}
+.what{padding-bottom:64px}.news{padding-bottom:56px}
+.about{padding-bottom:64px}
+.what h2,.news h2{font-size:38px;line-height:1.1;text-wrap:balance}
+.what .head{margin-bottom:32px}
+.what .head p{font-size:15px;line-height:1.5;max-width:320px}
+.cards{grid-template-columns:1fr;gap:14px;justify-items:stretch}
+.card{width:100%;max-width:none;height:140px;padding:20px;justify-content:flex-end}
+.card small{font-size:11px;margin-bottom:6px}
+.card h3{font-size:14px;margin-bottom:6px}
+.card p{font-size:13px;line-height:1.45;color:#555}
+.pmain figcaption{text-align:left;margin-top:12px;font-size:10.5px;line-height:1.5;overflow-wrap:anywhere}
+#pdesc{font-size:18px;line-height:1.35}
+.news h2{margin-bottom:28px}
+.nmain{gap:28px}
+.ntxt h3{font-size:30px;line-height:1.15;margin-bottom:12px}
+.ntxt p{font-size:16px;line-height:1.5}
+.nmain figcaption{font-size:11px;margin-top:10px}
+.foot .fl small{font-size:11px;line-height:1.4}
+.foot h4{font-size:13px}
+.foot a:not(.logo){font-size:14px;line-height:2}
+}
+@media(max-width:380px){
+.what h2,.news h2{font-size:34px}
+.proj h2{font-size:54px}
+.txt h2{font-size:40px}
+#pname{font-size:34px}
+.ntxt h3{font-size:26px}
+.tag{padding:3px 16px}
+}
+
+@media(min-width:561px) and (max-width:800px){
+.about .wrap,.pmain,.nmain{max-width:520px;margin-left:auto;margin-right:auto}
+.cards{grid-template-columns:1fr 1fr}
+.card:last-child{grid-column:1/-1}
+.ctl{max-width:520px}
+}
