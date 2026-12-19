@@ -48,7 +48,7 @@ export function initSite() {
 
   // fade keluar lalu masuk saat ganti project
   let fading=0;
-  function to(k:number){if(fading||k===i||k<0||k>=list.length)return;fading=1;const m=$('.pmain');m.classList.add('out');
+  function to(k:number){if(fading||k===i||k<0||k>=list.length)return;fading=1;const m=$('.pmain'),d=k>i?1:-1;m.style.setProperty('--dx',d*28+'px');m.style.setProperty('--ox',-d*28+'px');m.classList.add('out');
    setTimeout(()=>{m.classList.remove('out');if(k<list.length)i=k;show();fading=0},matchMedia('(prefers-reduced-motion:reduce)').matches?0:180)}
 
   const SO=['Urutan asli','Nama A-Z','Nama Z-A'];
