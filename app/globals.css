@@ -37,7 +37,7 @@ cite{display:block;font:9px 'JetBrains Mono',monospace;margin-top:8px;font-style
 
 .proj h2{position:relative;font-size:45px}sup{position:absolute;left:100%;top:4px;margin-left:5px;font-size:11px;font-weight:400;color:#8a8a8a;letter-spacing:0}
 .pmain{margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;padding:0 28px 0 27px}
-#pname{font-size:36px;font-weight:700;letter-spacing:-.06em;line-height:1.1}#pdate{font-size:11px;color:#bbb;letter-spacing:-.02em;margin:2px 0 28px;min-height:1.4em}
+#pname{font-size:36px;font-weight:700;letter-spacing:-.06em;line-height:1.1}#pname{margin-bottom:26px}
 #ptags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 .tag{font-size:9.5px;border:1px solid #8a8a8a;padding:3px 13px;border-radius:14px}
 #pdesc{max-width:410px;font-size:18px;line-height:1.65;letter-spacing:-.045em;color:#eee;margin-bottom:25px}
