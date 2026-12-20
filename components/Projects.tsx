@@ -7,7 +7,7 @@ export default function Projects() {
 <div className="dd" id="plat"><button className="pill" type="button"></button><ul></ul></div>
 <div className="dd" id="stk"><button className="pill" type="button"></button><ul></ul></div></div>
 <h2>Projects<sup id="cnt"></sup></h2></div>
-<div className="pmain"><div className="pinfo"><h3 id="pname"></h3><div id="pdate"></div><div id="ptags"></div><p id="pdesc"></p><a id="pgo" className="btn" href="#">Visit</a></div>
+<div className="pmain"><div className="pinfo"><h3 id="pname"></h3><div id="ptags"></div><p id="pdesc"></p><a id="pgo" className="btn" href="#">Visit</a></div>
 <figure><div className="pw"><div className="ph p"><img id="pimg" alt="" /></div>
 <div className="nav" id="pnav">
 <button className="nb prev" id="pprev" type="button" aria-label="Project sebelumnya"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>

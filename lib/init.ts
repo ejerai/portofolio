@@ -6,7 +6,7 @@ type Layer = { k: HTMLCanvasElement; d: number; s?: HTMLElement; c: CanvasRender
 export function initSite() {
   if (document.documentElement.dataset.ready) return;
   document.documentElement.dataset.ready = "1";
-  // foto about muncul
+  // About
   const aimg = document.querySelector<HTMLImageElement>("#aimg")!;
   if (aimg.complete && aimg.naturalWidth) aimg.classList.add("on");
   else aimg.onload = () => aimg.classList.add("on");
@@ -15,7 +15,7 @@ export function initSite() {
   type Sel = HTMLElement & { value: string };
   type Pt = [number, number];
   function dots(el:HTMLElement,n:number,cur:number,cb:(k:number)=>void,imgs:string[]=[]){el.innerHTML='';for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));if(k==cur)b.className='on';b.onclick=()=>cb(k);
-    // thumbnail saat hover
+    // Dots hover
     if(imgs[k]){const d=document.createElement('span'),m=document.createElement('img');d.className='dp';m.src=imgs[k];m.alt='';m.loading='lazy';d.append(m);b.append(d)}
     el.append(b)}}
 
@@ -26,7 +26,7 @@ export function initSite() {
    Object.defineProperty(el,'value',{get:()=>v,set});
    b.onclick=e=>{e.stopPropagation();const o=!el.classList.contains('open');closeDD();el.classList.toggle('open',o)};
    u.onclick=e=>{const l=(e.target as HTMLElement).closest('li');if(l){set(l.dataset.v!);el.classList.remove('open');cb()}};
-   // isi ulang opsi, reset jika pilihan tidak valid
+   // Dropdown
    return (xs:string[])=>{u.innerHTML=[['',all],...xs.map(x=>[x,x])].map(([k,t])=>`<li data-v="${k}">${t}</li>`).join('');set(xs.includes(v)?v:'')}}
   const closeDD=()=>document.querySelectorAll('.dd.open').forEach(d=>d.classList.remove('open'));
   document.addEventListener('click',closeDD);
@@ -34,7 +34,7 @@ export function initSite() {
   const plat=$<Sel>('#plat'),stk=$<Sel>('#stk');
   const fillP=dd(plat,'Platform','All Platforms',()=>filt()),fillS=dd(stk,'Stack','All Stacks',()=>filt());
   function filt(){
-   // opsi dropdown hanya yang punya project
+   // Filter Projects
    fillP([...new Set(P.filter(p=>!stk.value||p.t.includes(stk.value)).map(p=>p.t[0]))]);
    fillS([...new Set(P.filter(p=>!plat.value||p.t[0]===plat.value).flatMap(p=>p.t.slice(1)))].sort());
    list=P.filter(p=>(!plat.value||p.t[0]===plat.value)&&(!stk.value||p.t.includes(stk.value)));if(so)list.sort((x,y)=>(so==1?1:-1)*x.n.localeCompare(y.n));i=0;show()}
@@ -42,11 +42,11 @@ export function initSite() {
    $('#pname').textContent=p?p.n:'Tidak ada project';$('#pdesc').textContent=p?p.d:'Ubah filter untuk melihat project lain.';
    $('#ptags').innerHTML=p?p.t.map(x=>`<span class="tag">${x}</span>`).join(''):'';
    $('#pgo').style.display=p?'':'none';if(!p)$('#pimg').classList.remove('on');
-   if(p){const img=$<HTMLImageElement>('#pimg');$<HTMLAnchorElement>('#pgo').href=p.u;img.alt=p.n;img.onload=()=>img.classList.add('on');img.onerror=()=>img.classList.remove('on');img.src=p.i;$('#pcap').textContent=`${p.n} (${p.t.join(' / ')}) - ${p.y}`;$('#pdate').textContent=p.y}else{$('#pcap').textContent='';$('#pdate').textContent=''}
+   if(p){const img=$<HTMLImageElement>('#pimg');$<HTMLAnchorElement>('#pgo').href=p.u;img.alt=p.n;img.onload=()=>img.classList.add('on');img.onerror=()=>img.classList.remove('on');img.src=p.i;$('#pcap').textContent=p.y}else{$('#pcap').textContent=''}
    dots($('#pdots'),list.length,i,to,list.map(x=>x.i))}
 
 
-  // fade keluar lalu masuk saat ganti project
+  // Ganti project
   let fading=0;
   function to(k:number){if(fading||k===i||k<0||k>=list.length)return;fading=1;const m=$('.pmain'),d=k>i?1:-1;m.style.setProperty('--dx',d*28+'px');m.style.setProperty('--ox',-d*28+'px');m.classList.add('out');
    setTimeout(()=>{m.classList.remove('out');if(k<list.length)i=k;show();fading=0},matchMedia('(prefers-reduced-motion:reduce)').matches?0:180)}
@@ -58,27 +58,27 @@ export function initSite() {
 
   const nm=$('.nmain');let n=0,busy=0;
   function showN(){const x=N[n],img=$<HTMLImageElement>('#nimg');$('#ntitle').textContent=x.t;$('#ndesc').textContent=x.d;$('#ncap').textContent=x.c;img.classList.remove('on');img.alt=x.t;img.onload=()=>img.classList.add('on');img.src=x.i;dots($('#ndots'),N.length,n,slideN,N.map(x=>x.i))}
-  // posisi geser saat ini
+  // Slide News
   const pos=()=>({transform:nm.style.transform||'none',opacity:Number(nm.style.opacity||1)}),reset=()=>nm.style.transform=nm.style.opacity='';
   function slideN(k:number){if(busy||k===n||!N[k])return;const d=k>n?1:-1,from=pos();reset();busy=1;
    const out=nm.animate([from,{transform:`translateX(${-70*d}px)`,opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'});
    out.onfinish=()=>{n=k;showN();out.cancel();nm.animate([{transform:`translateX(${70*d}px)`,opacity:0},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>busy=0}}
   showN();
 
-  // geser project: wheel/trackpad (desktop) dan swipe (mobile)
+  // Navigasi Projects
   function go(d:number){to(i+d)}
-  // geser dua jari di trackpad (kiri/kanan): dipakai Projects dan What's going on
+  // Swipe trackpad
   function wheelSwipe(el:HTMLElement,cb:(d:number)=>void){
    let armed=1,acc=0,minM=0,lastT=0,lastH=0,lastDir=0,lastSl=0;
    el.addEventListener('wheel',(e:WheelEvent)=>{
     const now=performance.now(),hz=Math.abs(e.deltaX)>Math.abs(e.deltaY);
-    if(!hz&&!(e.deltaX&&now-lastH<250))return; // vertikal murni: scroll halaman biasa
+    if(!hz&&!(e.deltaX&&now-lastH<250))return; // Abaikan vertikal
     e.preventDefault();lastH=now;
     const m=Math.abs(e.deltaX),s=Math.sign(e.deltaX);
     if(!m)return;
-    if(now-lastT>150||s!==lastDir){armed=1;acc=0;minM=m} // jeda atau arah berbalik = geseran baru
+    if(now-lastT>150||s!==lastDir){armed=1;acc=0;minM=m} // Swipe baru
     lastT=now;lastDir=s;
-    if(!armed){minM=Math.min(minM,m);if(m>minM*1.5+6&&now-lastSl>300){armed=1;acc=0}else return} // momentum menurun; lonjakan = geseran baru
+    if(!armed){minM=Math.min(minM,m);if(m>minM*1.5+6&&now-lastSl>300){armed=1;acc=0}else return} // Momentum
     acc+=e.deltaX;
     if(Math.abs(acc)>=30){cb(acc>0?1:-1);armed=0;acc=0;minM=m;lastSl=now}},{passive:false})}
   wheelSwipe($('.proj'),go);
@@ -92,12 +92,12 @@ export function initSite() {
   nb($<HTMLButtonElement>('#pprev'),-1);nb($<HTMLButtonElement>('#pnext'),1);
   const tg=$('#pnav .tg');tg.onclick=()=>tg.setAttribute('aria-expanded',String($('#pnav').classList.toggle('open')));
 
-  // geser slide: mouse dan jari
+  // Swipe News
   let x0:number|null=null,y0=0,t0=0,pid=0,dx=0;
   nm.addEventListener('pointerdown',e=>{if(busy||e.button||x0!==null)return;x0=e.clientX;y0=e.clientY;t0=e.timeStamp;pid=e.pointerId;dx=0;nm.classList.add('drag');
    if(e.pointerType==='mouse'){e.preventDefault();nm.setPointerCapture(pid)}});
   nm.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==pid)return;const x=e.clientX-x0;
-   if(e.pointerType!=='mouse'&&Math.abs(x)<Math.abs(e.clientY-y0))return; // sedang scroll
+   if(e.pointerType!=='mouse'&&Math.abs(x)<Math.abs(e.clientY-y0))return; // Scroll
    dx=x;const m=dx*(N[n+(dx<0?1:-1)]?.5:.15);nm.style.transform=`translateX(${m}px)`;nm.style.opacity=String(1-Math.min(Math.abs(m)/300,.5))});
   function drop(e:PointerEvent){if(x0===null||e.pointerId!==pid)return;x0=null;nm.classList.remove('drag');
    const k=n+(dx<0?1:-1),ax=Math.abs(dx);
@@ -117,7 +117,7 @@ export function initSite() {
   const leave=()=>{ta=0;tRx=tRy=0};
   addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if((e.target as HTMLElement).closest?.('.foot'))leave();else aim(e.clientX,e.clientY)});
   document.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')leave()});
-  // titik pola -> layar: lensa, tonjolan, rotasi 3D, perspektif
+  // Grid background
   function pt(px:number,py:number):Pt{const g=Math.exp(-((px-cx)**2+(py-cy)**2)/(R*R))*Z*a,q=1-.08*(((px-W/2)/W)**2+((py-H/2)/H)**2),x0=(px-W/2)*q,y0=(py-H/2)*q,
    x1=x0*cR+g*sR,z1=-x0*sR+g*cR,y2=y0*cX-z1*sX,z2=y0*sX+z1*cX,k=F/(F-z2);return[W/2+x1*k,H/2+y2*k]}
   function draw(){cR=Math.cos(ry);sR=Math.sin(ry);cX=Math.cos(rx);sX=Math.sin(rx);
@@ -141,14 +141,21 @@ export function initSite() {
    if(dirty||!RM&&(moving||now-lastD>33)){draw();dirty=0;lastD=now}
    requestAnimationFrame(loop)})();
 
-  // logo piksel: animasi muncul (header saat dimuat, footer saat terlihat)
+  // Logo piksel
   requestAnimationFrame(()=>$('.hl .lg').classList.add('play'));
   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');o.unobserve(e.target)}}),{threshold:.5}).observe($('.foot .lg'));
-  // kursor logo header berhenti berkedip saat halaman sudah di dasar footer
+  // Kursor logo
   const hl=$('.hl .lg'),atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
   addEventListener('scroll',()=>hl.classList.toggle('stop',atEnd()),{passive:true});
 
-  // hero papan tulis: mulai animasi tulisan kapur
+  // Fade section
+  if(!RM){
+   const rv=[...document.querySelectorAll<HTMLElement>('.about .wrap,.what .wrap,.proj .wrap,.news .wrap')];
+   rv.forEach(e=>e.classList.add('rv'));
+   const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+   rv.forEach(e=>io.observe(e))}
+
+  // Hero
   if(RM)return;
   const h=$('.hero');
   Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>{h.classList.remove('go');void h.offsetWidth;h.classList.add('go')},120));

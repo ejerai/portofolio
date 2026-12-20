@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-// kelas, urutan, x, y, lebar, warna footer
+// Data logo
 const PIXELS: [string, number, number, number, number, string][] = [
   ["p", 0, 0, 0, 16, "#56d364"],
   ["p", 1, 18, 0, 16, "#2ea043"],

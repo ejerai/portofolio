@@ -216,7 +216,6 @@ cite{color:#5f5f5f;margin-top:6px}}
 .chalk{filter:url(#chalk);font-family:Caveat,'Segoe Script',cursive;font-weight:700;color:#111;letter-spacing:0}
 .chalk h1{font-size:clamp(68px,11.5vw,172px);line-height:1;font-weight:700;letter-spacing:0;transform:rotate(-2deg);text-wrap:balance;margin:0}
 .nm{position:relative;display:inline-block}
-.nm svg{position:absolute;left:-9%;top:20%;width:118%;height:72%;overflow:visible;pointer-events:none;transform:rotate(-3deg)}
 .sw{position:relative;display:inline-block;font-size:clamp(28px,4.3vw,66px);margin-top:.55em}
 .sub{display:inline-block;margin:0;font-size:inherit;color:#1a7f37;line-height:1.05;transform:rotate(-1.5deg);text-wrap:balance;max-width:90vw}
 .arr{position:absolute;left:70%;top:-.95em;width:.75em;height:.85em;overflow:visible}
@@ -227,9 +226,7 @@ cite{color:#5f5f5f;margin-top:6px}}
 .go .arr path{animation:draw .7s 3.8s ease-out both}
 @keyframes wipe{from{clip-path:inset(-40% 100% -40% -40%)}to{clip-path:inset(-40% -40% -40% -40%)}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.w{clip-path:none!important;animation:none!important}.nm path,.arr path{stroke-dashoffset:0!important;animation:none!important}}
-.nm path{fill:none;stroke:#111;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.go .nm path{animation:draw 1s 2.7s ease-in-out both}
+@media(prefers-reduced-motion:reduce){.w{clip-path:none!important;animation:none!important}.arr path{stroke-dashoffset:0!important;animation:none!important}}
 @media(max-width:800px){.arr{display:none}}
 .nmain{cursor:default;user-select:none;-webkit-user-select:none}.nmain img{-webkit-user-drag:none;pointer-events:none}
 @media(min-width:900px) and (min-height:620px){.proj .wrap{padding-top:max(9.5vh,86px)}.pmain figure{width:min(61vh,calc((100vh - 230px)/1.1))}}
@@ -243,7 +240,7 @@ cite{color:#5f5f5f;margin-top:6px}}
 .dots.light button:hover:not(.on){background:#8a8a8a;box-shadow:0 0 0 3px #00000014}
 @media(hover:none){.dp{display:none}}
 
-/* footer: logo di pojok kiri, kolom link di pojok kanan */
+/* Footer */
 .foot{padding:52px 0 56px}
 .foot .wrap{width:100%;margin:0;box-sizing:border-box;padding:0 clamp(24px,6vw,120px);display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
 .foot .fl{display:flex;flex-direction:column;align-items:center;text-align:center;flex:none}
@@ -262,7 +259,7 @@ cite{color:#5f5f5f;margin-top:6px}}
  .foot .lg{height:48px}
 }
 
-/* section What I do: tampilan kartu putih, isi di tengah-atas, ikon lebih besar */
+/* What I do */
 .what .head p{font-size:16px;font-weight:300;line-height:1.5;letter-spacing:-.04em;max-width:380px;color:#222}
 .what .head{align-items:center}
 .card{background:#fff;border-radius:20px;box-shadow:0 12px 40px #0000001a,0 0 0 1px #00000008}
@@ -276,7 +273,7 @@ cite{color:#5f5f5f;margin-top:6px}}
 .stack .sb{padding:0;border:0;background:none;cursor:pointer;line-height:0;transition:transform .2s,opacity .2s}
 .stack .sb:focus-visible{outline:2px solid #000;outline-offset:4px;border-radius:6px}
 
-/* hover tech stack: ikon dirender 1.4x lebih besar lalu diperkecil (tetap tajam), flip 3D lalu goyang 3D pelan */
+/* Tech stack hover */
 .stack .sb{position:relative;height:36px;width:calc(36px*var(--ar));perspective:600px;color:#000}
 .stack .sb svg{position:absolute;left:50%;top:50%;height:calc(36px*1.4);width:calc(36px*var(--ar)*1.4);
  transform:translate(-50%,-50%) rotateY(0) scale(.7143);transform-style:preserve-3d;
@@ -287,7 +284,7 @@ cite{color:#5f5f5f;margin-top:6px}}
 @keyframes sbsway{0%,100%{transform:translate(-50%,-50%) rotateY(0) scale(.964)}25%{transform:translate(-50%,-50%) rotateY(38deg) scale(.964)}75%{transform:translate(-50%,-50%) rotateY(-38deg) scale(.964)}}
 @media(prefers-reduced-motion:reduce){.stack .sb:hover svg,.stack .sb:focus-visible svg{transform:translate(-50%,-50%) scale(.85);animation:none}}
 
-/* rapikan tampilan mobile */
+/* Mobile */
 @media(max-width:800px){
 .about,.what,.news{padding-top:100px}
 .what{padding-bottom:64px}.news{padding-bottom:56px}
@@ -327,7 +324,7 @@ cite{color:#5f5f5f;margin-top:6px}}
 .ctl{max-width:520px}
 }
 
-/* gambar dan teks news lebih besar (desktop), tinggi project tetap (mobile) */
+/* What's going on */
 @media(min-width:801px){
 .nmain{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px}
 .nmain figure{max-width:none;width:min(100%,560px,57vh)}
@@ -351,7 +348,52 @@ cite{color:#5f5f5f;margin-top:6px}}
 .ntxt h3{font-size:40px}.ntxt p{font-size:21px}
 }
 
-/* tinggi bagian teks news tetap */
+/* News mobile */
 @media(max-width:800px){.ntxt h3{min-height:calc(1.12em*2)}.ntxt p{min-height:calc(1.42em*8)}}
 @media(max-width:350px){.ntxt p{min-height:calc(1.42em*9)}}
 @media(min-width:421px) and (max-width:800px){.ntxt p{min-height:calc(1.42em*7)}}
+
+/* Fade section */
+.rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+
+/* What I do reveal */
+.what .wrap.rv{opacity:1;transform:none;transition:none;will-change:auto}
+.what .rv:not(.in) .head,.what .rv:not(.in) .card,.what .rv:not(.in) .stack .sb{opacity:0}
+.what .in .head{animation:wUp .8s cubic-bezier(.2,.7,.2,1) backwards}
+.what .in .card{animation:wUp .8s cubic-bezier(.2,.7,.2,1) backwards}
+.what .in .card:nth-child(1){animation-delay:.15s}
+.what .in .card:nth-child(2){animation-delay:.3s}
+.what .in .card:nth-child(3){animation-delay:.45s}
+.what .in .card:nth-child(4){animation-delay:.6s}
+.what .in .card:nth-child(5){animation-delay:.75s}
+.what .in .stack .sb{animation:wSpin .8s cubic-bezier(.25,.9,.3,1) backwards}
+.what .in .stack .sb:nth-child(1){animation-delay:950ms}
+.what .in .stack .sb:nth-child(2){animation-delay:1005ms}
+.what .in .stack .sb:nth-child(3){animation-delay:1060ms}
+.what .in .stack .sb:nth-child(4){animation-delay:1115ms}
+.what .in .stack .sb:nth-child(5){animation-delay:1170ms}
+.what .in .stack .sb:nth-child(6){animation-delay:1225ms}
+.what .in .stack .sb:nth-child(7){animation-delay:1280ms}
+.what .in .stack .sb:nth-child(8){animation-delay:1335ms}
+.what .in .stack .sb:nth-child(9){animation-delay:1390ms}
+.what .in .stack .sb:nth-child(10){animation-delay:1445ms}
+.what .in .stack .sb:nth-child(11){animation-delay:1500ms}
+.what .in .stack .sb:nth-child(12){animation-delay:1555ms}
+.what .in .stack .sb:nth-child(13){animation-delay:1610ms}
+.what .in .stack .sb:nth-child(14){animation-delay:1665ms}
+.what .in .stack .sb:nth-child(15){animation-delay:1720ms}
+.what .in .stack .sb:nth-child(16){animation-delay:1775ms}
+.what .in .stack .sb:nth-child(17){animation-delay:1830ms}
+.what .in .stack .sb:nth-child(18){animation-delay:1885ms}
+.what .in .stack .sb:nth-child(19){animation-delay:1940ms}
+.what .in .stack .sb:nth-child(20){animation-delay:1995ms}
+.what .in .stack .sb:nth-child(21){animation-delay:2050ms}
+.what .in .stack .sb:nth-child(22){animation-delay:2105ms}
+.what .in .stack .sb:nth-child(23){animation-delay:2160ms}
+.what .in .stack .sb:nth-child(24){animation-delay:2215ms}
+@keyframes wUp{from{opacity:0;transform:translateY(40px)}}
+@keyframes wSpin{from{opacity:0;transform:perspective(600px) rotateY(-360deg) scale(.5)}}
+@media(prefers-reduced-motion:reduce){.what .in .head,.what .in .card,.what .in .stack .sb{animation:none}}
