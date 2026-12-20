@@ -67,18 +67,22 @@ export function initSite() {
 
   // geser project: wheel/trackpad (desktop) dan swipe (mobile)
   function go(d:number){to(i+d)}
-  let armed=1,acc=0,minM=0,lastT=0,lastH=0,lastDir=0,lastSl=0;
-  $('.proj').addEventListener('wheel',(e:WheelEvent)=>{
-   const now=performance.now(),hz=Math.abs(e.deltaX)>Math.abs(e.deltaY);
-   if(!hz&&!(e.deltaX&&now-lastH<250))return; // vertikal murni: scroll halaman biasa
-   e.preventDefault();lastH=now;
-   const m=Math.abs(e.deltaX),s=Math.sign(e.deltaX);
-   if(!m)return;
-   if(now-lastT>150||s!==lastDir){armed=1;acc=0;minM=m} // jeda atau arah berbalik = geseran baru
-   lastT=now;lastDir=s;
-   if(!armed){minM=Math.min(minM,m);if(m>minM*1.5+6&&now-lastSl>300){armed=1;acc=0}else return} // momentum menurun; lonjakan = geseran baru
-   acc+=e.deltaX;
-   if(Math.abs(acc)>=30){go(acc>0?1:-1);armed=0;acc=0;minM=m;lastSl=now}},{passive:false});
+  // geser dua jari di trackpad (kiri/kanan): dipakai Projects dan What's going on
+  function wheelSwipe(el:HTMLElement,cb:(d:number)=>void){
+   let armed=1,acc=0,minM=0,lastT=0,lastH=0,lastDir=0,lastSl=0;
+   el.addEventListener('wheel',(e:WheelEvent)=>{
+    const now=performance.now(),hz=Math.abs(e.deltaX)>Math.abs(e.deltaY);
+    if(!hz&&!(e.deltaX&&now-lastH<250))return; // vertikal murni: scroll halaman biasa
+    e.preventDefault();lastH=now;
+    const m=Math.abs(e.deltaX),s=Math.sign(e.deltaX);
+    if(!m)return;
+    if(now-lastT>150||s!==lastDir){armed=1;acc=0;minM=m} // jeda atau arah berbalik = geseran baru
+    lastT=now;lastDir=s;
+    if(!armed){minM=Math.min(minM,m);if(m>minM*1.5+6&&now-lastSl>300){armed=1;acc=0}else return} // momentum menurun; lonjakan = geseran baru
+    acc+=e.deltaX;
+    if(Math.abs(acc)>=30){cb(acc>0?1:-1);armed=0;acc=0;minM=m;lastSl=now}},{passive:false})}
+  wheelSwipe($('.proj'),go);
+  wheelSwipe($('.news'),d=>slideN(n+d));
   function swipe(el:HTMLElement,cb:(d:number)=>void){let x0=0,y0=0,t0=0;
    el.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
    el.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0,ax=Math.abs(dx);

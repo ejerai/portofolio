@@ -58,7 +58,7 @@ export const projects: Project[] = [
 ];
 
 export const news: News[] = [
-  { t: "FOS", d: "Continuing work on FOS, a Windows app that adds a radial menu to File Explorer. Still building it, and the progress is on my repo.", c: "DEC 2026", i: "/gmi/news/8.webp" },
+  { t: "Building FOS!", d: "Still building FOS, a Windows app that adds a radial menu to File Explorer. Still building it, and the progress is on my repo.", c: "DEC 2026", i: "/gmi/news/8.webp" },
   { t: "Volunteer DevFest Jakarta 2026", d: "Diterima sebagai volunteer di tim Google Developer Group Jakarta. Saya bertugas di registrasi memakai aplikasi internal buatan tim, dan sempat ngobrol dengan software engineer dari perusahaan besar. Senang sekali bisa jadi bagian dari tim ini dan menantikan event berikutnya.", c: "NOV 2026", i: "/gmi/news/7.webp" },
   { t: "Main Boxing Sports Show", d: "Ikut sebagai volunteer eksternal di acara @mainboxing_sportshow, merangkap MC dan talent tinju. Di sini saya belajar problem solving di lapangan dan berkomunikasi dengan tim serta peserta lain.", c: "NOV 2026", i: "/gmi/news/6.webp" },
   { t: "Bootcamp Data Mining", d: "Belajar K-Means clustering, preprocessing, SHAP, F1 score, IndoBERT, XGBoost, dan LightGBM, dari persiapan data sampai pemodelan. Ilmunya kami pakai untuk persiapan Gemastik, dan tim memilih membuat prediksi kebakaran hutan yang kini jadi proyek Karhutla EWS.", c: "AUGUST 2026", i: "/gmi/news/4.webp" },
