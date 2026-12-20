@@ -333,7 +333,7 @@ cite{color:#5f5f5f;margin-top:6px}}
 .ntxt p{max-width:500px;font-size:19px;line-height:1.6}
 }
 @media(max-width:800px){
-.news .wrap{width:calc(100% - 2*clamp(16px,5vw,24px))}
+.news .wrap{width:calc(100% - 2*clamp(24px,7.4vw,34px))}
 .nmain figure{margin:0}
 #pname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #pdesc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;min-height:calc(1.35em*3)}
@@ -405,6 +405,7 @@ cite{color:#5f5f5f;margin-top:6px}}
 .ntxt p{font-size:var(--p);line-height:1.42;min-height:0;text-wrap:pretty;overflow-wrap:anywhere}
 }
 @media(max-width:380px){.ntxt{--h:30px;--p:17.5px}}
-@media(max-width:350px){.ntxt{--n:9}}
+@media(max-width:420px){.ntxt{--n:9}}
+@media(max-width:350px){.ntxt{--n:11}}
 @media(min-width:421px) and (max-width:800px){.ntxt{--n:7}}
 @media(min-width:561px) and (max-width:800px){.ntxt{--h:40px;--p:21px}}
