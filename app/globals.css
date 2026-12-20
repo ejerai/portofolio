@@ -304,8 +304,8 @@ cite{color:#5f5f5f;margin-top:6px}}
 #pdesc{font-size:18px;line-height:1.35}
 .news h2{margin-bottom:28px}
 .nmain{gap:28px}
-.ntxt h3{font-size:30px;line-height:1.15;margin-bottom:12px}
-.ntxt p{font-size:16px;line-height:1.5}
+.ntxt h3{font-size:34px;line-height:1.12;margin-bottom:14px}
+.ntxt p{font-size:19px;line-height:1.42;letter-spacing:-.02em}
 .nmain figcaption{font-size:11px;margin-top:10px}
 .foot .fl small{font-size:11px;line-height:1.4}
 .foot h4{font-size:13px}
@@ -316,7 +316,7 @@ cite{color:#5f5f5f;margin-top:6px}}
 .proj h2{font-size:54px}
 .txt h2{font-size:40px}
 #pname{font-size:34px}
-.ntxt h3{font-size:26px}
+.ntxt h3{font-size:30px}.ntxt p{font-size:17.5px}
 .tag{padding:3px 16px}
 }
 
@@ -326,3 +326,32 @@ cite{color:#5f5f5f;margin-top:6px}}
 .card:last-child{grid-column:1/-1}
 .ctl{max-width:520px}
 }
+
+/* gambar dan teks news lebih besar (desktop), tinggi project tetap (mobile) */
+@media(min-width:801px){
+.nmain{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:72px}
+.nmain figure{max-width:none;width:min(100%,560px,57vh)}
+.nmain .ph,.nmain img{max-height:none}
+.ntxt h3{font-size:42px;line-height:1.1;margin-bottom:16px}
+.ntxt p{max-width:500px;font-size:19px;line-height:1.6}
+}
+@media(max-width:800px){
+.news .wrap{width:calc(100% - 2*clamp(16px,5vw,24px))}
+.nmain figure{margin:0}
+#pname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pdesc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;min-height:calc(1.35em*3)}
+#ptags{min-height:61px;align-content:flex-start}
+.pmain figcaption{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;min-height:calc(1.5em*2)}
+}
+@media(max-width:340px){#pname{font-size:28px}}
+@media(min-width:561px) and (max-width:800px){
+#pdesc{-webkit-line-clamp:2;line-clamp:2;min-height:calc(1.35em*2)}
+#ptags{min-height:26px}
+.pmain figcaption{-webkit-line-clamp:1;line-clamp:1;min-height:1.5em}
+.ntxt h3{font-size:40px}.ntxt p{font-size:21px}
+}
+
+/* tinggi bagian teks news tetap */
+@media(max-width:800px){.ntxt h3{min-height:calc(1.12em*2)}.ntxt p{min-height:calc(1.42em*8)}}
+@media(max-width:350px){.ntxt p{min-height:calc(1.42em*9)}}
+@media(min-width:421px) and (max-width:800px){.ntxt p{min-height:calc(1.42em*7)}}
