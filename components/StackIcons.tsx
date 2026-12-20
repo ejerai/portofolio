@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 import { stack } from "@/content/site";
 import { stackIcons } from "@/content/stackIcons";
 
-// klik ikon -> pilih filter di section Projects (lewat dropdown yang sudah ada) lalu scroll ke sana
 function pickFilter(name: string) {
   const items = (id: string) => Array.from(document.querySelectorAll<HTMLElement>(`#${id} ul li`));
   const click = (id: string, v: string) => {

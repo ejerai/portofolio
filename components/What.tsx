@@ -7,10 +7,10 @@ export default function What() {
 <div className="head"><h2>What I do</h2><p>Berikut beberapa bidang yang saya pelajari, klik untuk lihat proyek yang selaras.</p></div>
 <div className="cards">
 <button className="card" data-f="JavaScript"><span className="ar">↗</span><small>01.</small><h3>FRONTEND WEB</h3><p>HTML, CSS, JavaScript. Halaman yang rapi dan responsif.</p></button>
-<button className="card" data-f="Laravel"><span className="ar">↗</span><small>02.</small><h3>BACKEND LARAVEL</h3><p>PHP dan Laravel, dari database sampai deploy.</p></button>
+<button className="card" data-f="Laravel"><span className="ar">↗</span><small>02.</small><h3>BACKEND</h3><p>PHP dan Laravel dan untuk online nya menggunakan supa/neon.</p></button>
 <button className="card" data-f="Java"><span className="ar">↗</span><small>03.</small><h3>ANDROID</h3><p>Aplikasi Android dengan Java dan REST API.</p></button>
 <button className="card" data-f=""><span className="ar">↗</span><small>04.</small><h3>UI/UX DESIGN</h3><p>Detail kecil yang jarang dilihat orang tetap dirapikan.</p></button>
-<button className="card" data-f="MySQL"><span className="ar">↗</span><small>05.</small><h3>DATABASE</h3><p>MySQL dan Supabase untuk data yang tertata.</p></button>
+<button className="card" data-f="MySQL"><span className="ar">↗</span><small>05.</small><h3>AI/ML</h3><p>Mengolah data menjadi insight dan menghadirkan fitur AI dalam aplikasi.</p></button>
 </div>
 <StackIcons />
 </div></section>
