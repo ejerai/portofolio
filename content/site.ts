@@ -47,11 +47,11 @@ export const stack = [
 ];
 
 export const projects: Project[] = [
-  { n: "Teduh", t: ["Web", "TypeScript", "PostgreSQL"], d: "Dashboard manajemen data penghuni Panti Kemah Beth Shalom dengan database Neon.", y: "DEC 2026", u: "https://kemahbeth.vercel.app", i: "/gmi/thumb/teduh.webp" },
+  { n: "Teduh", t: ["Web", "TypeScript", "PostgreSQL", "Neon"], d: "Dashboard manajemen data penghuni Panti Kemah Beth Shalom dengan database Neon.", y: "DEC 2026", u: "https://kemahbeth.vercel.app", i: "/gmi/thumb/teduh.webp" },
   { n: "Karhutla EWS", t: ["Web", "Astro", "Python", "JavaScript"], d: "Sistem peringatan dini kebakaran hutan dan lahan dengan data satelit NASA FIRMS.", y: "SEPT 2026", u: "https://www.karhutla.site", i: "/gmi/thumb/karhutla.webp" },
-  { n: "FOS", t: ["Desktop", "C#", ".NET"], d: "Utilitas Windows untuk kompres dan konversi file lewat radial menu Alt+klik.", y: "DEC 2026", u: "https://github.com/ejerai/fos", i: "/gmi/thumb/fos.webp" },
-  { n: "StrukIn", t: ["Web", "React", "Supabase"], d: "Pencatat keuangan pribadi dengan integrasi Google Gemini AI.", y: "MEI 2026", u: "https://struk-in-app.vercel.app", i: "/gmi/thumb/strukin.webp" },
-  { n: "Bansos Insight", t: ["Web", "Python", "Streamlit", "Google Colab"], d: "Dashboard analitik sentimen media sosial X tentang bansos.", y: "JUNE 2026", u: "https://github.com/ejerai/project-uas-atms", i: "/gmi/thumb/machine-learning.webp" },
+  { n: "FOS", t: ["Desktop", "C#", ".NET", "PDF Sharp"], d: "Utilitas Windows untuk kompres dan konversi file lewat radial menu Alt+klik.", y: "DEC 2026", u: "https://github.com/ejerai/fos", i: "/gmi/thumb/fos.webp" },
+  { n: "StrukIn", t: ["Web", "React", "JavaScript", "Supabase"], d: "Pencatat keuangan pribadi dengan integrasi Google Gemini AI.", y: "MEI 2026", u: "https://struk-in-app.vercel.app", i: "/gmi/thumb/strukin.webp" },
+  { n: "Bansos Insight", t: ["Web", "tweet-harvest", "Python", "Streamlit", "Google Colab"], d: "Dashboard analitik sentimen media sosial X tentang bansos.", y: "JUNE 2026", u: "https://github.com/ejerai/project-uas-atms", i: "/gmi/thumb/machine-learning.webp" },
   { n: "Alle Laundry", t: ["Web", "PHP", "MySQL", "Midtrans"], d: "Sistem laundry dengan panel admin dan pelanggan serta pembayaran Midtrans.", y: "MAY 2026", u: "http://alle-laundry.gt.tc", i: "/gmi/thumb/laundry.webp" },
   { n: "GudangS", t: ["Web", "PHP", "MySQL", "Laravel"], d: "Gudang Smart adalah aplikasi web manajemen inventaris dan mutasi stok.", y: "OCT 2026", u: "https://github.com/ejerai/gudang", i: "/gmi/thumb/gudang.webp" },
   { n: "FutClub", t: ["Android", "Java", "PHP", "MySQL"], d: "Aplikasi komunitas olahraga Android dengan backend REST API PHP.", y: "JUNE 2026", u: "https://github.com/ejerai/FutClub", i: "/gmi/thumb/futclub.webp" },
