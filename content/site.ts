@@ -31,7 +31,7 @@ export const stack = [
   { name: "CSS", icon: "/ico/stack/css3.svg" },
   { name: "JavaScript", icon: "/ico/stack/javascript.svg" },
   { name: "PHP", icon: "/ico/stack/php.svg" },
-  { name: "Laravel", icon: "/ico/stack/laravel.svg" },
+  { name: "Laravel", icon: "/ico/stack/laravel.svg"},
   { name: "MySQL", icon: "/ico/stack/mysql.svg" },
   { name: "React", icon: "/ico/stack/react.svg" },
   { name: "Next.js", icon: "/ico/stack/nextjs.svg" },
@@ -47,14 +47,15 @@ export const stack = [
 ];
 
 export const projects: Project[] = [
-  { n: "Teduh", t: ["Web", "TypeScript", "PostgreSQL"], d: "Dashboard manajemen data penghuni Panti Kemah Beth Shalom dengan database Neon.", y: "2026", u: "https://kemahbeth.vercel.app", i: "/gmi/thumb/teduh.webp" },
-  { n: "Karhutla EWS", t: ["Web", "Astro", "Python", "JavaScript"], d: "Sistem peringatan dini kebakaran hutan dan lahan dengan data satelit NASA FIRMS.", y: "2026", u: "https://www.karhutla.site", i: "/gmi/thumb/karhutla.webp" },
-  { n: "FOS", t: ["Desktop", "C#", ".NET", "WPF"], d: "Utilitas Windows untuk kompres dan konversi file lewat radial menu Alt+klik.", y: "2026", u: "https://github.com/ejerai/fos", i: "/gmi/thumb/fos.webp" },
-  { n: "Alle Laundry", t: ["Web", "Laravel", "PHP", "MySQL", "Midtrans"], d: "Sistem laundry dengan panel admin dan pelanggan serta pembayaran Midtrans.", y: "2026", u: "http://alle-laundry.gt.tc", i: "/gmi/thumb/laundry.webp" },
-  { n: "FutClub", t: ["Android", "Java", "PHP", "MySQL"], d: "Aplikasi komunitas olahraga Android dengan backend REST API PHP.", y: "2026", u: "https://github.com/ejerai/FutClub", i: "/gmi/thumb/futclub.webp" },
-  { n: "StrukIn", t: ["Web", "React", "Supabase"], d: "Pencatat keuangan pribadi dengan integrasi Google Gemini AI.", y: "2025", u: "https://struk-in-app.vercel.app", i: "/gmi/thumb/strukin.webp" },
-  { n: "Bansos Insight", t: ["Web", "Python", "Streamlit", "Google Colab"], d: "Dashboard analitik sentimen media sosial X tentang bansos.", y: "2026", u: "https://github.com/ejerai/project-uas-atms", i: "/gmi/thumb/machine-learning.webp" },
-  { n: "Preloved Kampus", t: ["Web", "HTML", "CSS", "JavaScript"], d: "Tempat mahasiswa Universitas Budi Luhur mencari dan menawar barang bekas.", y: "2025", u: "https://www.ublpreloved.web.id", i: "/gmi/thumb/UBL-Preloved-Ezra-Rahmaditya.webp" },
+  { n: "Teduh", t: ["Web", "TypeScript", "PostgreSQL"], d: "Dashboard manajemen data penghuni Panti Kemah Beth Shalom dengan database Neon.", y: "DEC 2026", u: "https://kemahbeth.vercel.app", i: "/gmi/thumb/teduh.webp" },
+  { n: "Karhutla EWS", t: ["Web", "Astro", "Python", "JavaScript"], d: "Sistem peringatan dini kebakaran hutan dan lahan dengan data satelit NASA FIRMS.", y: "SEPT 2026", u: "https://www.karhutla.site", i: "/gmi/thumb/karhutla.webp" },
+  { n: "FOS", t: ["Desktop", "C#", ".NET", "WPF"], d: "Utilitas Windows untuk kompres dan konversi file lewat radial menu Alt+klik.", y: "DEC 2026", u: "https://github.com/ejerai/fos", i: "/gmi/thumb/fos.webp" },
+  { n: "StrukIn", t: ["Web", "React", "Supabase"], d: "Pencatat keuangan pribadi dengan integrasi Google Gemini AI.", y: "MEI 2026", u: "https://struk-in-app.vercel.app", i: "/gmi/thumb/strukin.webp" },
+  { n: "Bansos Insight", t: ["Web", "Python", "Streamlit", "Google Colab"], d: "Dashboard analitik sentimen media sosial X tentang bansos.", y: "JUNE 2026", u: "https://github.com/ejerai/project-uas-atms", i: "/gmi/thumb/machine-learning.webp" },
+  { n: "Alle Laundry", t: ["Web", "PHP", "MySQL", "Midtrans"], d: "Sistem laundry dengan panel admin dan pelanggan serta pembayaran Midtrans.", y: "MAY 2026", u: "http://alle-laundry.gt.tc", i: "/gmi/thumb/laundry.webp" },
+  { n: "Gudang Management", t: ["Web", "PHP", "MySQL", "Laravel"], d: "Gudang Smart adalah aplikasi web manajemen inventaris dan mutasi stok.", y: "OCT 2026", u: "https://github.com/ejerai/gudang", i: "/gmi/thumb/gudang.webp" },
+  { n: "FutClub", t: ["Android", "Java", "PHP", "MySQL"], d: "Aplikasi komunitas olahraga Android dengan backend REST API PHP.", y: "JUNE 2026", u: "https://github.com/ejerai/FutClub", i: "/gmi/thumb/futclub.webp" },
+  { n: "Preloved Kampus", t: ["Web", "HTML", "CSS", "JavaScript"], d: "Tempat mahasiswa Universitas Budi Luhur mencari dan menawar barang bekas.", y: "NOV 2025", u: "https://www.ublpreloved.web.id", i: "/gmi/thumb/UBL-Preloved-Ezra-Rahmaditya.webp" },
 ];
 
 export const news: News[] = [
