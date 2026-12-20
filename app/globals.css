@@ -349,9 +349,9 @@ cite{color:#5f5f5f;margin-top:6px}}
 }
 
 /* News mobile */
-@media(max-width:800px){.ntxt h3{min-height:calc(1.12em*2)}.ntxt p{min-height:calc(1.42em*8)}}
-@media(max-width:350px){.ntxt p{min-height:calc(1.42em*9)}}
-@media(min-width:421px) and (max-width:800px){.ntxt p{min-height:calc(1.42em*7)}}
+
+
+
 
 /* Fade section */
 .rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
@@ -397,3 +397,14 @@ cite{color:#5f5f5f;margin-top:6px}}
 @keyframes wUp{from{opacity:0;transform:translateY(40px)}}
 @keyframes wSpin{from{opacity:0;transform:perspective(600px) rotateY(-360deg) scale(.5)}}
 @media(prefers-reduced-motion:reduce){.what .in .head,.what .in .card,.what .in .stack .sb{animation:none}}
+
+/* News mobile teks */
+@media(max-width:800px){
+.ntxt{--h:34px;--p:19px;--n:8;min-height:calc(var(--h)*1.12*2 + 14px + var(--p)*1.42*var(--n))}
+.ntxt h3{font-size:var(--h);line-height:1.12;margin-bottom:14px;min-height:0;text-wrap:balance;overflow-wrap:anywhere}
+.ntxt p{font-size:var(--p);line-height:1.42;min-height:0;text-wrap:pretty;overflow-wrap:anywhere}
+}
+@media(max-width:380px){.ntxt{--h:30px;--p:17.5px}}
+@media(max-width:350px){.ntxt{--n:9}}
+@media(min-width:421px) and (max-width:800px){.ntxt{--n:7}}
+@media(min-width:561px) and (max-width:800px){.ntxt{--h:40px;--p:21px}}
