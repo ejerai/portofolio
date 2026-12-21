@@ -122,7 +122,7 @@ export function initSite() {
   size();addEventListener('resize',size);addEventListener('scroll',()=>dirty=1,{passive:true});
   function aim(x:number,y:number){if(RM)return;mx=x;my=y;if(a<.01){cx=mx;cy=my;lx=mx;ly=my}ta=1;tRy=(mx/W-.5)*11*DEG;tRx=-(my/H-.5)*11*DEG}
   const leave=()=>{ta=0;tRx=tRy=0};
-  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if((e.target as HTMLElement).closest?.('.foot'))leave();else aim(e.clientX,e.clientY)});
+  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;if((e.target as HTMLElement).closest?.('.foot,.jm-hero'))leave();else aim(e.clientX,e.clientY)});
   document.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')leave()});
   // Grid background
   function pt(px:number,py:number):Pt{const g=Math.exp(-((px-cx)**2+(py-cy)**2)/(R*R))*Z*a,q=1-.08*(((px-W/2)/W)**2+((py-H/2)/H)**2),x0=(px-W/2)*q,y0=(py-H/2)*q,

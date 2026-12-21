@@ -174,10 +174,12 @@ vec3 sampleScene(vec2 px) {
   vec3 artCol = mix(dayCol, nightCol, uNight);
 
   float skyMask = texture2D(uSkyMask, texUv).r;
-  vec3 cloudCol = renderClouds(clampedPx, skyMask, uNight);
-
-  // Blend animated clouds cleanly BEHIND Monas & Jakarta skyline via feathered sky mask
-  vec3 col = mix(artCol, mix(artCol, cloudCol, 0.88), skyMask);
+  vec3 col = artCol;
+  if (skyMask > 0.0) {
+    vec3 cloudCol = renderClouds(clampedPx, skyMask, uNight);
+    // Blend animated clouds cleanly BEHIND Monas & Jakarta skyline via feathered sky mask
+    col = mix(artCol, mix(artCol, cloudCol, 0.88), skyMask);
+  }
 
   // Subtle vintage paper/film grain matching johnathanmo.com editorial warmth
   float grain = (hash(floor(clampedPx) + vec2(fract(uTime * 0.2) * 0.01)) - 0.5) * 0.032;
