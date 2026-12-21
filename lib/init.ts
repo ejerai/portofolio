@@ -157,9 +157,10 @@ export function initSite() {
 
   // Fade section
   if(!RM){
+   const unrv=(t:HTMLElement)=>{t.classList.remove('rv','in');t.style.transitionDelay=''};
    const rv=[...document.querySelectorAll<HTMLElement>('.what .wrap,.about figure,.about h2,.about .txt p,.about .soc,.about blockquote,.proj h2,.proj .ctl,.proj .pmain,.proj .dots,.news h2,.news .nmain,.news .dots')];
    rv.forEach(e=>e.classList.add('rv'));
-   const io=new IntersectionObserver((es,o)=>{es.filter(e=>e.isIntersecting).forEach((e,i)=>{const t=e.target as HTMLElement;t.style.transitionDelay=i*110+'ms';t.classList.add('in');o.unobserve(t)})},{threshold:.1,rootMargin:'0px 0px 60px 0px'});
+   const io=new IntersectionObserver((es,o)=>{es.filter(e=>e.isIntersecting).forEach((e,i)=>{const t=e.target as HTMLElement;t.style.transitionDelay=i*110+'ms';t.classList.add('in');if(t.matches('.nmain,.pmain'))setTimeout(()=>unrv(t),i*110+950);o.unobserve(t)})},{threshold:.1,rootMargin:'0px 0px 60px 0px'});
    rv.forEach(e=>io.observe(e))}
 
   // Hero
