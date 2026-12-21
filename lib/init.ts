@@ -149,11 +149,17 @@ export function initSite() {
    requestAnimationFrame(loop)})();
 
   // Logo piksel
-  requestAnimationFrame(()=>$('.hl .lg').classList.add('play'));
-  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');o.unobserve(e.target)}}),{threshold:.5}).observe($('.foot .lg'));
+  const headerLogo = document.querySelector<HTMLElement>('.hl .lg');
+  if (headerLogo) requestAnimationFrame(() => headerLogo.classList.add('play'));
+  const footLogo = document.querySelector<HTMLElement>('.foot .lg');
+  if (footLogo) {
+    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');o.unobserve(e.target)}}),{threshold:.5}).observe(footLogo);
+  }
   // Kursor logo
-  const hl=$('.hl .lg'),atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
-  addEventListener('scroll',()=>hl.classList.toggle('stop',atEnd()),{passive:true});
+  if (headerLogo) {
+    const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+    addEventListener('scroll',()=>headerLogo.classList.toggle('stop',atEnd()),{passive:true});
+  }
 
   // Fade section
   if(!RM){
@@ -163,8 +169,10 @@ export function initSite() {
    const io=new IntersectionObserver((es,o)=>{es.filter(e=>e.isIntersecting).forEach((e,i)=>{const t=e.target as HTMLElement;t.style.transitionDelay=i*110+'ms';t.classList.add('in');if(t.matches('.nmain,.pmain'))setTimeout(()=>unrv(t),i*110+950);o.unobserve(t)})},{threshold:.1,rootMargin:'0px 0px 60px 0px'});
    rv.forEach(e=>io.observe(e))}
 
-  // Hero
+  // Hero (skip legacy chalk animation when new hero is active)
   if(RM)return;
-  const h=$('.hero');
-  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>{h.classList.remove('go');void h.offsetWidth;h.classList.add('go')},120));
+  const h=document.querySelector<HTMLElement>('.hero');
+  if (h && h.querySelector('.chalk')) {
+    Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>{h.classList.remove('go');void h.offsetWidth;h.classList.add('go')},120));
+  }
 }
