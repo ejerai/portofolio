@@ -289,6 +289,7 @@ export default function HeroCard() {
 
     let disposed = false;
     let rafId = 0;
+    let isVisible = false;
     let nightLerp = modeRef.current;
     let ptrLerpActive = 0;
     let stageW = 1;
@@ -319,7 +320,9 @@ export default function HeroCard() {
     const startTime = performance.now();
 
     const renderFrame = (now: number) => {
+      rafId = 0;
       if (disposed) return;
+      if (!isVisible) return;
 
       const t = reducedMotion ? 0 : (now - startTime) * 0.001;
       nightLerp += (modeRef.current - nightLerp) * 0.085;
@@ -349,6 +352,26 @@ export default function HeroCard() {
       rafId = window.requestAnimationFrame(renderFrame);
     };
 
+    const visibilityObserver =
+      typeof IntersectionObserver === "undefined"
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            isVisible = entry.isIntersecting;
+            if (isVisible) {
+              if (textures.length && !rafId) {
+                rafId = window.requestAnimationFrame(renderFrame);
+              }
+            } else {
+              window.cancelAnimationFrame(rafId);
+              rafId = 0;
+            }
+          });
+    if (visibilityObserver) {
+      visibilityObserver.observe(stage);
+    } else {
+      isVisible = true;
+    }
+
     Promise.all([
       loadImage("/gmi/hero-monas-day.jpg"),
       loadImage("/gmi/hero-monas-night.jpg"),
@@ -367,7 +390,9 @@ export default function HeroCard() {
         );
 
         setGlReady(true);
-        rafId = window.requestAnimationFrame(renderFrame);
+        if (isVisible) {
+          rafId = window.requestAnimationFrame(renderFrame);
+        }
       })
       .catch(() => {
       });
@@ -376,6 +401,7 @@ export default function HeroCard() {
       disposed = true;
       window.cancelAnimationFrame(rafId);
       ro.disconnect();
+      visibilityObserver?.disconnect();
       textures.forEach((tex) => tex && gl.deleteTexture(tex));
       gl.deleteBuffer(buf);
       gl.deleteProgram(program);

@@ -1,4 +1,3 @@
-// ikon tech stack, inline (tanpa file eksternal). Semua hitam via fill=currentColor.
 export const stackIcons: Record<string, { vb: string; svg: string }> = {
  "HTML": {
   "vb": "0 0 24 24",
