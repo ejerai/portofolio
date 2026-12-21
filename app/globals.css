@@ -411,3 +411,6 @@ cite{color:#5f5f5f;margin-top:6px}}
 @media(min-width:561px) and (max-width:800px){.ntxt{--h:40px;--p:21px}}
 /* Dots fade saja */
 .dots.rv{transform:none}
+
+/* dropdown project */
+.proj .ctl{position:relative;z-index:30}

@@ -1,5 +1,5 @@
 import { news as N, projects as P } from "@/content/site";
-import type { Project } from "@/types/site";
+import type { Category, Project } from "@/types/site";
 
 type Layer = { k: HTMLCanvasElement; d: number; s?: HTMLElement; c: CanvasRenderingContext2D; v?: boolean };
 
@@ -14,12 +14,13 @@ export function initSite() {
   const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
   type Sel = HTMLElement & { value: string };
   type Pt = [number, number];
+  const HOVER=matchMedia('(hover:hover)').matches;
   function dots(el:HTMLElement,n:number,cur:number,cb:(k:number)=>void,imgs:string[]=[]){el.innerHTML='';for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));if(k==cur)b.className='on';b.onclick=()=>cb(k);
     // Dots hover
-    if(imgs[k]){const d=document.createElement('span'),m=document.createElement('img');d.className='dp';m.src=imgs[k];m.alt='';m.loading='lazy';d.append(m);b.append(d)}
+    if(HOVER&&imgs[k]){const d=document.createElement('span'),m=document.createElement('img');d.className='dp';m.src=imgs[k];m.alt='';m.loading='lazy';d.append(m);b.append(d)}
     el.append(b)}}
 
-  let list:Project[]=[],i=0,so=0;
+  let list:Project[]=[],i=0,so=0,cat:Category|''='';
   function dd(el:Sel,def:string,all:string,cb:()=>void){let v='';const b=el.querySelector('button')!,u=el.querySelector('ul')!;
    const mark=()=>u.querySelectorAll('li').forEach(l=>l.classList.toggle('on',(l as HTMLElement).dataset.v==v));
    const set=(x:string)=>{v=x;b.textContent=x||def;mark()};
@@ -35,10 +36,11 @@ export function initSite() {
   const fillP=dd(plat,'Platform','All Platforms',()=>filt()),fillS=dd(stk,'Stack','All Stacks',()=>filt());
   function filt(){
    // Filter Projects
-   fillP([...new Set(P.filter(p=>!stk.value||p.t.includes(stk.value)).map(p=>p.t[0]))]);
-   fillS([...new Set(P.filter(p=>!plat.value||p.t[0]===plat.value).flatMap(p=>p.t.slice(1)))].sort());
-   list=P.filter(p=>(!plat.value||p.t[0]===plat.value)&&(!stk.value||p.t.includes(stk.value)));if(so)list.sort((x,y)=>(so==1?1:-1)*x.n.localeCompare(y.n));i=0;show()}
-  function show(){const p=list[i],m=$('.pmain');m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim');$<HTMLButtonElement>('#pprev').disabled=i<=0;$<HTMLButtonElement>('#pnext').disabled=i>=list.length-1;$('#cnt').textContent=list.length?`${i+1}/${list.length}`:'0/0';
+   const base=P.filter(p=>!cat||p.c.includes(cat));
+   fillP([...new Set(base.filter(p=>!stk.value||p.t.includes(stk.value)).map(p=>p.t[0]))]);
+   fillS([...new Set(base.filter(p=>!plat.value||p.t[0]===plat.value).flatMap(p=>p.t.slice(1)))].sort());
+   list=base.filter(p=>(!plat.value||p.t[0]===plat.value)&&(!stk.value||p.t.includes(stk.value)));if(so)list.sort((x,y)=>(so==1?1:-1)*x.n.localeCompare(y.n));i=0;show()}
+  function show(){const p=list[i],m=$('.pmain');m.classList.remove('anim');void m.offsetWidth;m.classList.add('anim');$<HTMLButtonElement>('#pprev').disabled=i<=0;$<HTMLButtonElement>('#pnext').disabled=i>=list.length-1;$('#cnt').textContent=list.length?`${cat?cat+' · ':''}${i+1}/${list.length}`:'0/0';
    $('#pname').textContent=p?p.n:'Tidak ada project';$('#pdesc').textContent=p?p.d:'Ubah filter untuk melihat project lain.';
    $('#ptags').innerHTML=p?p.t.map(x=>`<span class="tag">${x}</span>`).join(''):'';
    $('#pgo').style.display=p?'':'none';if(!p)$('#pimg').classList.remove('on');
@@ -53,16 +55,21 @@ export function initSite() {
 
   const SO=['Urutan asli','Nama A-Z','Nama Z-A'];
   $('#sort').onclick=e=>{so=(so+1)%3;const b=e.currentTarget as HTMLElement;b.dataset.s=String(so);b.title=SO[so];b.setAttribute('aria-label',SO[so]);filt()};
-  document.querySelectorAll<HTMLElement>('.card').forEach(c=>c.onclick=()=>{$<Sel>('#plat').value='';$<Sel>('#stk').value=c.dataset.f!;filt();$('#projects').scrollIntoView()});
+  document.querySelectorAll<HTMLElement>('.card').forEach(c=>c.onclick=()=>{const k=c.dataset.c as Category|'';cat=k===cat?'':k;$<Sel>('#plat').value='';$<Sel>('#stk').value='';filt();$('#projects').scrollIntoView()});
   filt();
 
   const nm=$('.nmain');let n=0,busy=0;
-  function showN(){const x=N[n],img=$<HTMLImageElement>('#nimg');$('#ntitle').textContent=x.t;$('#ndesc').textContent=x.d;$('#ncap').textContent=x.c;img.classList.remove('on');img.alt=x.t;img.onload=()=>img.classList.add('on');img.src=x.i;dots($('#ndots'),N.length,n,slideN,N.map(x=>x.i))}
+  // Preload news
+  const pre:HTMLImageElement[]=[];
+  const warm=(k:number)=>pre[k]??(pre[k]=Object.assign(new Image(),{src:N[k].i}));
+  const ready=(k:number)=>Promise.race([warm(k).decode().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+  addEventListener('load',()=>setTimeout(()=>N.forEach((_,k)=>warm(k)),500));
+  function showN(){const x=N[n],img=$<HTMLImageElement>('#nimg');$('#ntitle').textContent=x.t;$('#ndesc').textContent=x.d;$('#ncap').textContent=x.c;img.alt=x.t;img.onload=()=>img.classList.add('on');if(img.getAttribute('src')!==x.i){img.src=x.i;if(img.complete&&img.naturalWidth)img.classList.add('on');else img.classList.remove('on')}dots($('#ndots'),N.length,n,slideN,N.map(x=>x.i))}
   // Slide News
   const pos=()=>({transform:nm.style.transform||'none',opacity:Number(nm.style.opacity||1)}),reset=()=>nm.style.transform=nm.style.opacity='';
-  function slideN(k:number){if(busy||k===n||!N[k])return;const d=k>n?1:-1,from=pos();reset();busy=1;
+  function slideN(k:number){if(busy||k===n||!N[k])return;const d=k>n?1:-1,from=pos(),rdy=ready(k);reset();busy=1;
    const out=nm.animate([from,{transform:`translateX(${-70*d}px)`,opacity:0}],{duration:200,easing:'ease-in',fill:'forwards'});
-   out.onfinish=()=>{n=k;showN();out.cancel();nm.animate([{transform:`translateX(${70*d}px)`,opacity:0},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>busy=0}}
+   out.onfinish=()=>rdy.then(()=>{n=k;showN();out.cancel();nm.animate([{transform:`translateX(${70*d}px)`,opacity:0},{transform:'none',opacity:1}],{duration:360,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>busy=0})}
   showN();
 
   // Navigasi Projects
