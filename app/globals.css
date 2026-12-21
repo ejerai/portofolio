@@ -348,11 +348,6 @@ cite{color:#5f5f5f;margin-top:6px}}
 .ntxt h3{font-size:40px}.ntxt p{font-size:21px}
 }
 
-/* News mobile */
-
-
-
-
 /* Fade section */
 .rv{opacity:0;transform:translateY(48px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
 .rv.in{opacity:1;transform:none}
@@ -409,16 +404,22 @@ cite{color:#5f5f5f;margin-top:6px}}
 @media(max-width:350px){.ntxt{--n:11}}
 @media(min-width:421px) and (max-width:800px){.ntxt{--n:7}}
 @media(min-width:561px) and (max-width:800px){.ntxt{--h:40px;--p:21px}}
-/* Dots fade saja */
 .dots.rv{transform:none}
 
-/* dropdown project di atas blok project */
 .proj .ctl{position:relative;z-index:30}
 
-/* geser news tanpa transisi */
 .nmain.drag{transition:none}
 
-/* Hero Card — Realistic Jakarta Monas + Outer Frame + Pebble-Glass Overlay */
+.news{overflow-x:clip}
+.nmain>*{min-width:0}
+@media(max-width:800px){
+  .nmain figure,.nmain .ph.n{width:100%}
+  .nmain .ph.n img{transition:none}
+}
+
+::selection{background:#000;color:#fff}
+::-moz-selection{background:#000;color:#fff}
+
 .hero.jm-hero{
   width:100%;
   height:100vh;
@@ -452,12 +453,12 @@ cite{color:#5f5f5f;margin-top:6px}}
 .jm-stage{
   position:relative;
   width:100%;
-  aspect-ratio:2.32/1;
-  max-height:calc(100dvh - 235px);
+  aspect-ratio:2.18/1;
+  max-height:calc(100dvh - 230px);
   min-height:360px;
   border-radius:6px;
   overflow:hidden;
-  background:#1f3b4d;
+  background:#1f6f8b;
   box-shadow:0 16px 40px rgba(15,23,42,.10);
 }
 
@@ -465,6 +466,11 @@ cite{color:#5f5f5f;margin-top:6px}}
   position:absolute;
   inset:0;
   overflow:hidden;
+  transition:opacity .45s ease;
+}
+.jm-stage.is-gl .jm-media{
+  opacity:0;
+  pointer-events:none;
 }
 
 .jm-photo{
@@ -473,36 +479,26 @@ cite{color:#5f5f5f;margin-top:6px}}
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 42%;
+  object-position:center 22%;
   opacity:0;
-  transform:scale(1.01);
-  transition:opacity .65s cubic-bezier(.25,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);
+  transition:opacity .65s cubic-bezier(.25,.7,.2,1);
   user-select:none;
   -webkit-user-drag:none;
 }
-.jm-photo.on{
-  opacity:1;
-  transform:scale(1);
-}
+.jm-photo.on{opacity:1}
 
-.jm-grain{
+.jm-canvas{
   position:absolute;
   inset:0;
-  pointer-events:none;
-  opacity:.12;
-  mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  background-size:180px 180px;
+  width:100%;
+  height:100%;
+  display:block;
+  opacity:0;
+  transition:opacity .45s ease;
 }
+.jm-stage.is-gl .jm-canvas{opacity:1}
 
-.jm-vignette{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,20,30,.08) 0%,rgba(10,20,30,0) 30%,rgba(10,16,22,.14) 72%,rgba(10,15,20,.34) 100%);
-}
-
-/* Circular Day/Night Toggle Button (Monas photo only) */
+/* Day/Night Toggle */
 .jm-theme-btn{
   position:absolute;
   top:clamp(14px,2vw,24px);
@@ -512,7 +508,7 @@ cite{color:#5f5f5f;margin-top:6px}}
   height:40px;
   padding:0;
   border-radius:50%;
-  border:1px solid rgba(255,255,255,.32);
+  border:1px solid rgba(255,255,255,.35);
   background:rgba(44,148,176,.56);
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
@@ -545,80 +541,18 @@ cite{color:#5f5f5f;margin-top:6px}}
   z-index:2;
   border-radius:10px;
   overflow:hidden;
-  border:1px solid rgba(255,255,255,.28);
-  box-shadow:
-    0 12px 32px rgba(0,0,0,.22),
-    inset 0 1px 0 rgba(255,255,255,.36),
-    inset 0 -1px 0 rgba(0,0,0,.16);
-  isolation:isolate;
-}
-
-.jm-glass-svg{
-  position:absolute;
-  width:0;
-  height:0;
+  border:1px solid rgba(255,255,255,.26);
+  background:rgba(16,28,38,.26);
+  backdrop-filter:blur(10px) saturate(1.2);
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);
+  box-shadow:0 12px 32px rgba(0,0,0,.18);
   pointer-events:none;
 }
-
-.jm-glass-backdrop{
-  position:absolute;
-  inset:0;
-  z-index:0;
-  backdrop-filter:blur(10px) saturate(1.22) contrast(1.04);
-  -webkit-backdrop-filter:blur(10px) saturate(1.22) contrast(1.04);
-}
-.jm-glass.has-refract .jm-glass-backdrop{
-  backdrop-filter:url(#jm-pebble-glass) blur(.8px) saturate(1.26) contrast(1.05);
-  -webkit-backdrop-filter:blur(10px) saturate(1.22) contrast(1.04);
-}
-
-.jm-glass-beads{
-  position:absolute;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  background-size:28px 28px;
-  background-image:
-    radial-gradient(circle at 36% 28%,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 28%,transparent 48%),
-    radial-gradient(circle at 50% 50%,rgba(255,255,255,.02) 48%,rgba(8,14,22,.16) 68%,rgba(8,14,22,.04) 75%,transparent 78%),
-    radial-gradient(circle at 68% 72%,rgba(255,255,255,.07) 0%,transparent 32%);
-  opacity:.78;
-}
-
-.jm-glass-scrim{
-  position:absolute;
-  inset:0;
-  z-index:2;
-  pointer-events:none;
-  background:linear-gradient(
-    180deg,
-    rgba(16,24,32,.20) 0%,
-    rgba(14,20,28,.32) 55%,
-    rgba(10,16,22,.54) 100%
-  );
-  transition:background .55s ease;
-}
-.jm-stage.is-night .jm-glass-scrim{
-  background:linear-gradient(
-    180deg,
-    rgba(8,14,24,.28) 0%,
-    rgba(8,12,20,.42) 55%,
-    rgba(6,10,18,.64) 100%
-  );
-}
-
-.jm-glass-sheen{
-  position:absolute;
-  inset:0;
-  z-index:2;
-  pointer-events:none;
-  opacity:var(--sheen-o,0);
-  transition:opacity .35s ease;
-  background:radial-gradient(
-    360px circle at var(--sheen-x,50%) var(--sheen-y,50%),
-    rgba(255,255,255,.16),
-    transparent 62%
-  );
+.jm-stage.is-gl .jm-glass{
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  border-color:rgba(255,255,255,.22);
 }
 
 .jm-glass-content{
@@ -637,7 +571,7 @@ cite{color:#5f5f5f;margin-top:6px}}
   line-height:1.18;
   letter-spacing:-.03em;
   color:#ffffff;
-  text-shadow:0 2px 14px rgba(0,0,0,.28);
+  text-shadow:0 2px 16px rgba(0,0,0,.38),0 1px 3px rgba(0,0,0,.28);
 }
 
 .jm-meta{
@@ -656,8 +590,8 @@ cite{color:#5f5f5f;margin-top:6px}}
   font-size:clamp(12px,1.05vw,13.5px);
   font-weight:400;
   letter-spacing:-.01em;
-  color:rgba(255,255,255,.94);
-  text-shadow:0 1px 8px rgba(0,0,0,.3);
+  color:rgba(255,255,255,.96);
+  text-shadow:0 1px 10px rgba(0,0,0,.42);
 }
 
 .jm-weather-ic{
@@ -668,7 +602,7 @@ cite{color:#5f5f5f;margin-top:6px}}
 }
 
 .jm-time{font-variant-numeric:tabular-nums}
-.jm-city{opacity:.88;margin-left:2px}
+.jm-city{opacity:.9;margin-left:2px}
 
 .jm-identity{
   display:flex;
@@ -676,7 +610,7 @@ cite{color:#5f5f5f;margin-top:6px}}
   align-items:flex-end;
   text-align:right;
   line-height:1.28;
-  text-shadow:0 1px 10px rgba(0,0,0,.35);
+  text-shadow:0 1px 12px rgba(0,0,0,.45);
 }
 .jm-identity strong{
   font-size:clamp(12.5px,1.1vw,14px);
@@ -687,7 +621,7 @@ cite{color:#5f5f5f;margin-top:6px}}
 .jm-identity span{
   font-size:clamp(11px,.95vw,12px);
   font-weight:400;
-  color:rgba(255,255,255,.86);
+  color:rgba(255,255,255,.90);
 }
 
 @media(max-width:720px){
@@ -731,5 +665,5 @@ cite{color:#5f5f5f;margin-top:6px}}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .jm-photo,.jm-theme-btn,.jm-glass-scrim,.jm-glass-sheen{transition:none!important}
+  .jm-photo,.jm-canvas,.jm-media,.jm-theme-btn{transition:none!important}
 }

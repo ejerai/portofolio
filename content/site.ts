@@ -19,11 +19,11 @@ export const socials = [
 export const about = {
   image: "/gmi/ezra-rahmaditya-portofolio.webp",
   alt: "Ezra Rahmaditya",
-  caption: "",
+  caption: "Student of Informatics Engineering at Budi Luhur University",
   title: "Hi, I'm Ezra",
   text: "Mahasiswa Teknik Informatika berfokus pada pembelajaran dan pendewasaan diri. Portofolio ini menampilkan proyek dan kontribusi saya sebagai anak perkuliahan di dunia teknologi.",
   quote: "", 
-  cite: "",
+  cite: "Depok",
 };
 
 export const stack = [

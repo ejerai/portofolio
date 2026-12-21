@@ -64,7 +64,7 @@ export function initSite() {
   const warm=(k:number)=>pre[k]??(pre[k]=Object.assign(new Image(),{src:N[k].i}));
   const ready=(k:number)=>Promise.race([warm(k).decode().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
   addEventListener('load',()=>setTimeout(()=>N.forEach((_,k)=>warm(k)),500));
-  function showN(){const x=N[n],img=$<HTMLImageElement>('#nimg');$('#ntitle').textContent=x.t;$('#ndesc').textContent=x.d;$('#ncap').textContent=x.c;img.alt=x.t;img.onload=()=>img.classList.add('on');if(img.getAttribute('src')!==x.i){img.src=x.i;if(img.complete&&img.naturalWidth)img.classList.add('on');else img.classList.remove('on')}dots($('#ndots'),N.length,n,slideN,N.map(x=>x.i))}
+  function showN(){const x=N[n],img=$<HTMLImageElement>('#nimg');$('#ntitle').textContent=x.t;$('#ndesc').textContent=x.d;$('#ncap').textContent=x.c;img.alt=x.t;img.onload=()=>img.classList.add('on');if(img.getAttribute('src')!==x.i){img.src=x.i;img.classList.toggle('on',Boolean((pre[n]?.complete&&pre[n]?.naturalWidth)||(img.complete&&img.naturalWidth)))}dots($('#ndots'),N.length,n,slideN,N.map(x=>x.i))}
   // Slide News
   const pos=()=>({transform:nm.style.transform||'none',opacity:Number(nm.style.opacity||1)}),reset=()=>nm.style.transform=nm.style.opacity='';
   function slideN(k:number){if(busy||k===n||!N[k])return;const d=k>n?1:-1,from=pos(),rdy=ready(k);reset();busy=1;
@@ -149,17 +149,11 @@ export function initSite() {
    requestAnimationFrame(loop)})();
 
   // Logo piksel
-  const headerLogo = document.querySelector<HTMLElement>('.hl .lg');
-  if (headerLogo) requestAnimationFrame(() => headerLogo.classList.add('play'));
-  const footLogo = document.querySelector<HTMLElement>('.foot .lg');
-  if (footLogo) {
-    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');o.unobserve(e.target)}}),{threshold:.5}).observe(footLogo);
-  }
+  requestAnimationFrame(()=>$('.hl .lg').classList.add('play'));
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');o.unobserve(e.target)}}),{threshold:.5}).observe($('.foot .lg'));
   // Kursor logo
-  if (headerLogo) {
-    const atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
-    addEventListener('scroll',()=>headerLogo.classList.toggle('stop',atEnd()),{passive:true});
-  }
+  const hl=$('.hl .lg'),atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+  addEventListener('scroll',()=>hl.classList.toggle('stop',atEnd()),{passive:true});
 
   // Fade section
   if(!RM){
@@ -169,10 +163,8 @@ export function initSite() {
    const io=new IntersectionObserver((es,o)=>{es.filter(e=>e.isIntersecting).forEach((e,i)=>{const t=e.target as HTMLElement;t.style.transitionDelay=i*110+'ms';t.classList.add('in');if(t.matches('.nmain,.pmain'))setTimeout(()=>unrv(t),i*110+950);o.unobserve(t)})},{threshold:.1,rootMargin:'0px 0px 60px 0px'});
    rv.forEach(e=>io.observe(e))}
 
-  // Hero (skip legacy chalk animation when new hero is active)
+  // Hero
   if(RM)return;
-  const h=document.querySelector<HTMLElement>('.hero');
-  if (h && h.querySelector('.chalk')) {
-    Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>{h.classList.remove('go');void h.offsetWidth;h.classList.add('go')},120));
-  }
+  const h=$('.hero');
+  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>{h.classList.remove('go');void h.offsetWidth;h.classList.add('go')},120));
 }
