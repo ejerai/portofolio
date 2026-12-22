@@ -16,7 +16,6 @@ export function initSite() {
   type Pt = [number, number];
   const HOVER=matchMedia('(hover:hover)').matches;
   function dots(el:HTMLElement,n:number,cur:number,cb:(k:number)=>void,imgs:string[]=[]){el.innerHTML='';for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));if(k==cur)b.className='on';b.onclick=()=>cb(k);
-    // Dots hover
     if(HOVER&&imgs[k]){const d=document.createElement('span'),m=document.createElement('img');d.className='dp';m.src=imgs[k];m.alt='';m.loading='lazy';d.append(m);b.append(d)}
     el.append(b)}}
 
