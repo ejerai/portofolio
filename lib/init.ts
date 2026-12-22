@@ -144,7 +144,7 @@ export function initSite() {
     if(a>.01){const gr=c.createRadialGradient(gx,gy,0,gx,gy,o.d?150:220),pk=(o.d?.11:.16)*a;(o.d?[[0,1],[.25,.74],[.5,.3],[.75,.07],[1,0]]:[[0,1],[.25,.69],[.5,.22],[.75,.03],[1,0]]).forEach(([t,v])=>gr.addColorStop(t,`rgba(${rgb},${pk*v})`));c.strokeStyle=gr;c.lineWidth=o.d?2:3;c.stroke(pa)}})}
   (function loop(){cx+=(mx-cx)*.12;cy+=(my-cy)*.12;lx+=(mx-lx)*.4;ly+=(my-ly)*.4;rx+=(tRx-rx)*.07;ry+=(tRy-ry)*.07;a+=(ta-a)*.08;
    const now=performance.now(),moving=Math.abs(mx-cx)+Math.abs(my-cy)>.5||Math.abs(mx-lx)+Math.abs(my-ly)>.5||Math.abs(a-ta)>.002||Math.abs(tRx-rx)+Math.abs(tRy-ry)>5e-4;
-   if(dirty||!RM&&(moving||now-lastD>33)){draw();dirty=0;lastD=now}
+   if(dirty||!RM&&(moving||now-lastD>50)){draw();dirty=0;lastD=now}
    requestAnimationFrame(loop)})();
 
   // Logo piksel
@@ -152,10 +152,12 @@ export function initSite() {
   // Kursor logo
   const hl=$('.hl .lg'),atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
   addEventListener('scroll',()=>hl.classList.toggle('stop',atEnd()),{passive:true});
-  // Header muncul setelah hero
-  const root=document.documentElement;let shown=false;
-  const hdr=()=>{const on=scrollY>Math.min(80,innerHeight*.1);root.classList.toggle('hdr-on',on);if(on&&!shown){shown=true;hl.classList.add('play')}};
-  addEventListener('scroll',hdr,{passive:true});hdr();
+  // Logo langsung tampil
+  hl.classList.add('play');
+  // Jam: desktop setelah hero, mobile dekat About
+  const root=document.documentElement,about=$('.about'),mob=matchMedia('(max-width:800px)');
+  const hdr=()=>root.classList.toggle('hdr-on',mob.matches?about.getBoundingClientRect().top<innerHeight*.25:scrollY>Math.min(80,innerHeight*.1));
+  addEventListener('scroll',hdr,{passive:true});addEventListener('resize',hdr);hdr();
 
   // Fade section
   if(!RM){
@@ -164,6 +166,11 @@ export function initSite() {
    rv.forEach(e=>e.classList.add('rv'));
    const io=new IntersectionObserver((es,o)=>{es.filter(e=>e.isIntersecting).forEach((e,i)=>{const t=e.target as HTMLElement;t.style.transitionDelay=i*110+'ms';t.classList.add('in');if(t.matches('.nmain,.pmain'))setTimeout(()=>unrv(t),i*110+950);o.unobserve(t)})},{threshold:.1,rootMargin:'0px 0px 60px 0px'});
    rv.forEach(e=>io.observe(e))}
+
+  // Ketik nama
+  {const tn=$('#tname'),cur=$('.tcur'),T='Ezra Rahmaditya';
+   if(RM){tn.textContent=T;cur.classList.add('done')}
+   else{let k=0;const step=()=>{tn.textContent=T.slice(0,++k);if(k<T.length)setTimeout(step,32+Math.random()*28);else cur.classList.add('done')};setTimeout(step,450)}}
 
   // Hero
   if(RM)return;

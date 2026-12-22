@@ -505,11 +505,6 @@ export default function HeroCard() {
                 </span>
                 <span className="jm-city">Jakarta, Indonesia</span>
               </div>
-
-              <div className="jm-identity">
-                <strong>Ezra Rahmaditya</strong>
-                <span>Informatics Engineering Student</span>
-              </div>
             </div>
           </div>
         </div>
