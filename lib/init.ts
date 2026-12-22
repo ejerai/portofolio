@@ -33,7 +33,7 @@ export function initSite() {
   document.addEventListener('click',closeDD);
   document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
   const plat=$<Sel>('#plat'),stk=$<Sel>('#stk');
-  const fillP=dd(plat,'Platform','All Platforms',()=>filt()),fillS=dd(stk,'Stack','All Stacks',()=>filt());
+  const fillP=dd(plat,'Platform','All Platforms',()=>{if(!plat.value)cat='';filt()}),fillS=dd(stk,'Stack','All Stacks',()=>{if(!stk.value)cat='';filt()});
   function filt(){
    // Filter Projects
    const base=P.filter(p=>!cat||p.c.includes(cat));
