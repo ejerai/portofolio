@@ -12,6 +12,13 @@ function formatJakartaTime(): string {
   }).format(new Date());
 }
 
+function isJakartaNight(): boolean {
+  const h = Number(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", hourCycle: "h23" }).format(new Date())
+  );
+  return h >= 18 || h < 6;
+}
+
 function buildSkyMaskCanvas(img: HTMLImageElement): HTMLCanvasElement {
   const maxW = 512;
   const aspect = img.naturalHeight / Math.max(1, img.naturalWidth);
@@ -218,9 +225,24 @@ export default function HeroCard() {
   const modeRef = useRef(0);
   const ptrRef = useRef({ x: 0, y: 0, active: 0 });
 
+  const manualRef = useRef(false);
+
   useEffect(() => {
     modeRef.current = mode === "night" ? 1 : 0;
   }, [mode]);
+
+  // Otomatis: malam (18.00-05.59 WIB) gelap, selain itu siang
+  useEffect(() => {
+    const auto = () => {
+      if (manualRef.current) return;
+      const next = isJakartaNight() ? "night" : "day";
+      modeRef.current = next === "night" ? 1 : 0;
+      setMode(next);
+    };
+    auto();
+    const id = window.setInterval(auto, 30_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => setTime(formatJakartaTime()));
@@ -453,7 +475,10 @@ export default function HeroCard() {
         <button
           type="button"
           className="jm-theme-btn"
-          onClick={() => setMode((m) => (m === "day" ? "night" : "day"))}
+          onClick={() => {
+            manualRef.current = true;
+            setMode((m) => (m === "day" ? "night" : "day"));
+          }}
           aria-label={mode === "day" ? "Ubah Monas ke malam hari" : "Ubah Monas ke siang hari"}
           title={mode === "day" ? "Night view" : "Day view"}
         >
