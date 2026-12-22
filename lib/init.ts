@@ -148,11 +148,14 @@ export function initSite() {
    requestAnimationFrame(loop)})();
 
   // Logo piksel
-  requestAnimationFrame(()=>$('.hl .lg').classList.add('play'));
   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');o.unobserve(e.target)}}),{threshold:.5}).observe($('.foot .lg'));
   // Kursor logo
   const hl=$('.hl .lg'),atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
   addEventListener('scroll',()=>hl.classList.toggle('stop',atEnd()),{passive:true});
+  // Header muncul setelah hero
+  const root=document.documentElement;let shown=false;
+  const hdr=()=>{const on=scrollY>Math.min(80,innerHeight*.1);root.classList.toggle('hdr-on',on);if(on&&!shown){shown=true;hl.classList.add('play')}};
+  addEventListener('scroll',hdr,{passive:true});hdr();
 
   // Fade section
   if(!RM){
