@@ -147,14 +147,12 @@ export function initSite() {
    if(dirty||!RM&&(moving||now-lastD>50)){draw();dirty=0;lastD=now}
    requestAnimationFrame(loop)})();
 
-  // Logo piksel
+  // Logo
   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');o.unobserve(e.target)}}),{threshold:.5}).observe($('.foot .lg'));
   // Kursor logo
   const hl=$('.hl .lg'),atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
   addEventListener('scroll',()=>hl.classList.toggle('stop',atEnd()),{passive:true});
-  // Logo langsung tampil
   hl.classList.add('play');
-  // Jam: desktop setelah hero, mobile dekat About
   const root=document.documentElement,about=$('.about'),mob=matchMedia('(max-width:800px)');
   const hdr=()=>root.classList.toggle('hdr-on',mob.matches?about.getBoundingClientRect().top<innerHeight*.25:scrollY>Math.min(80,innerHeight*.1));
   addEventListener('scroll',hdr,{passive:true});addEventListener('resize',hdr);hdr();
