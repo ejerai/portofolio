@@ -168,9 +168,12 @@ export function initSite() {
    rv.forEach(e=>io.observe(e))}
 
   // Ketik nama
-  {const tn=$('#tname'),cur=$('.tcur'),T='Ezra Rahmaditya';
-   if(RM){tn.textContent=T;cur.classList.add('done')}
-   else{let k=0;const step=()=>{tn.textContent=T.slice(0,++k);if(k<T.length)setTimeout(step,32+Math.random()*28);else cur.classList.add('done')};setTimeout(step,450)}}
+  {const tn=$('#tname'),cur=$('.tcur'),T='Ezra Rahmaditya',S=45;let live=1;
+   const fin=(quick?:boolean)=>{live=0;tn.textContent=T;cur.classList.add('done');if(quick)cur.classList.add('gone');else setTimeout(()=>cur.classList.add('gone'),1400)};
+   if(RM)fin(true);
+   else{const t0=performance.now()+450,D=T.length*S;
+    const tick=()=>{if(!live)return;const e=performance.now()-t0;if(e>=D)return fin();tn.textContent=T.slice(0,Math.max(0,Math.floor(e/S)));requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);setTimeout(()=>{if(live)fin()},D+2500)}}
 
   // Hero
   if(RM)return;
