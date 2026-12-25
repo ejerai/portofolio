@@ -43,14 +43,17 @@ export function initSite() {
    $('#pname').textContent=p?p.n:'Tidak ada project';$('#pdesc').textContent=p?p.d:'Ubah filter untuk melihat project lain.';
    $('#ptags').innerHTML=p?p.t.map(x=>`<span class="tag">${x}</span>`).join(''):'';
    $('#pgo').style.display=p?'':'none';if(!p)$('#pimg').classList.remove('on');
-   if(p){const img=$<HTMLImageElement>('#pimg');$<HTMLAnchorElement>('#pgo').href=p.u;img.alt=p.n;img.onload=()=>img.classList.add('on');img.onerror=()=>img.classList.remove('on');img.src=p.i;$('#pcap').textContent=p.y}else{$('#pcap').textContent=''}
+   if(p){const img=$<HTMLImageElement>('#pimg');$<HTMLAnchorElement>('#pgo').href=p.u;img.alt=p.n;img.onload=()=>img.classList.add('on');img.onerror=()=>img.classList.remove('on');if(img.getAttribute('src')!==p.i){img.src=p.i;const w=pw[p.i];img.classList.toggle('on',Boolean((w?.complete&&w?.naturalWidth)||(img.complete&&img.naturalWidth)))}$('#pcap').textContent=p.y}else{$('#pcap').textContent=''}
    dots($('#pdots'),list.length,i,to,list.map(x=>x.i))}
 
 
   // Ganti project
   let fading=0;
-  function to(k:number){if(fading||k===i||k<0||k>=list.length)return;fading=1;const m=$('.pmain'),d=k>i?1:-1;m.style.setProperty('--dx',d*28+'px');m.style.setProperty('--ox',-d*28+'px');m.classList.add('out');
-   setTimeout(()=>{m.classList.remove('out');if(k<list.length)i=k;show();fading=0},matchMedia('(prefers-reduced-motion:reduce)').matches?0:180)}
+  const pw:Record<string,HTMLImageElement>={};
+  const warmP=(u:string)=>pw[u]??(pw[u]=Object.assign(new Image(),{src:u}));
+  const readyP=(u:string)=>Promise.race([warmP(u).decode().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+  function to(k:number){if(fading||k===i||k<0||k>=list.length)return;fading=1;const m=$('.pmain'),d=k>i?1:-1;m.style.setProperty('--dx',d*28+'px');m.style.setProperty('--ox',-d*28+'px');m.classList.add('out');const rdy=readyP(list[k].i);
+   setTimeout(()=>rdy.then(()=>{m.classList.remove('out');if(k<list.length)i=k;show();fading=0}),matchMedia('(prefers-reduced-motion:reduce)').matches?0:180)}
 
   const SO=['Urutan asli','Nama A-Z','Nama Z-A'];
   $('#sort').onclick=e=>{so=(so+1)%3;const b=e.currentTarget as HTMLElement;b.dataset.s=String(so);b.title=SO[so];b.setAttribute('aria-label',SO[so]);filt()};
@@ -63,6 +66,7 @@ export function initSite() {
   const warm=(k:number)=>pre[k]??(pre[k]=Object.assign(new Image(),{src:N[k].i}));
   const ready=(k:number)=>Promise.race([warm(k).decode().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
   new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();N.forEach((_,k)=>warm(k))}},{rootMargin:'1500px 0px'}).observe($('.news'));
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();P.forEach(p=>warmP(p.i))}},{rootMargin:'2000px 0px'}).observe($('.proj'));
   function showN(){const x=N[n],img=$<HTMLImageElement>('#nimg');$('#ntitle').textContent=x.t;$('#ndesc').textContent=x.d;$('#ncap').textContent=x.c;img.alt=x.t;img.onload=()=>img.classList.add('on');if(img.getAttribute('src')!==x.i){img.src=x.i;img.classList.toggle('on',Boolean((pre[n]?.complete&&pre[n]?.naturalWidth)||(img.complete&&img.naturalWidth)))}dots($('#ndots'),N.length,n,slideN,N.map(x=>x.i))}
   // Slide News
   const pos=()=>({transform:nm.style.transform||'none',opacity:Number(nm.style.opacity||1)}),reset=()=>nm.style.transform=nm.style.opacity='';
