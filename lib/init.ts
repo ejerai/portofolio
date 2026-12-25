@@ -62,7 +62,7 @@ export function initSite() {
   const pre:HTMLImageElement[]=[];
   const warm=(k:number)=>pre[k]??(pre[k]=Object.assign(new Image(),{src:N[k].i}));
   const ready=(k:number)=>Promise.race([warm(k).decode().catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
-  addEventListener('load',()=>setTimeout(()=>N.forEach((_,k)=>warm(k)),500));
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();N.forEach((_,k)=>warm(k))}},{rootMargin:'1500px 0px'}).observe($('.news'));
   function showN(){const x=N[n],img=$<HTMLImageElement>('#nimg');$('#ntitle').textContent=x.t;$('#ndesc').textContent=x.d;$('#ncap').textContent=x.c;img.alt=x.t;img.onload=()=>img.classList.add('on');if(img.getAttribute('src')!==x.i){img.src=x.i;img.classList.toggle('on',Boolean((pre[n]?.complete&&pre[n]?.naturalWidth)||(img.complete&&img.naturalWidth)))}dots($('#ndots'),N.length,n,slideN,N.map(x=>x.i))}
   // Slide News
   const pos=()=>({transform:nm.style.transform||'none',opacity:Number(nm.style.opacity||1)}),reset=()=>nm.style.transform=nm.style.opacity='';
@@ -141,18 +141,20 @@ export function initSite() {
    cs.forEach(o=>{if(o.d?!o.v:cover)return;
     const c=o.c,rgb=o.d?'255,255,255':'0,0,0';c.clearRect(0,0,W,H);
     c.lineWidth=1.2;c.strokeStyle=`rgba(${rgb},${o.d?.07:.11})`;c.stroke(pa);
-    if(a>.01){const gr=c.createRadialGradient(gx,gy,0,gx,gy,o.d?150:220),pk=(o.d?.21:.16)*a;(o.d?[[0,1],[.25,.74],[.5,.3],[.75,.07],[1,0]]:[[0,1],[.25,.69],[.5,.22],[.75,.03],[1,0]]).forEach(([t,v])=>gr.addColorStop(t,`rgba(${rgb},${pk*v})`));c.strokeStyle=gr;c.lineWidth=o.d?2:3;c.stroke(pa)}})}
+    if(a>.01){const gr=c.createRadialGradient(gx,gy,0,gx,gy,o.d?150:220),pk=(o.d?.11:.16)*a;(o.d?[[0,1],[.25,.74],[.5,.3],[.75,.07],[1,0]]:[[0,1],[.25,.69],[.5,.22],[.75,.03],[1,0]]).forEach(([t,v])=>gr.addColorStop(t,`rgba(${rgb},${pk*v})`));c.strokeStyle=gr;c.lineWidth=o.d?2:3;c.stroke(pa)}})}
   (function loop(){cx+=(mx-cx)*.12;cy+=(my-cy)*.12;lx+=(mx-lx)*.4;ly+=(my-ly)*.4;rx+=(tRx-rx)*.07;ry+=(tRy-ry)*.07;a+=(ta-a)*.08;
    const now=performance.now(),moving=Math.abs(mx-cx)+Math.abs(my-cy)>.5||Math.abs(mx-lx)+Math.abs(my-ly)>.5||Math.abs(a-ta)>.002||Math.abs(tRx-rx)+Math.abs(tRy-ry)>5e-4;
    if(dirty||!RM&&(moving||now-lastD>50)){draw();dirty=0;lastD=now}
    requestAnimationFrame(loop)})();
 
-  // Logo
+  // Logo piksel
   new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');o.unobserve(e.target)}}),{threshold:.5}).observe($('.foot .lg'));
   // Kursor logo
   const hl=$('.hl .lg'),atEnd=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-4;
   addEventListener('scroll',()=>hl.classList.toggle('stop',atEnd()),{passive:true});
+  // Logo langsung tampil
   hl.classList.add('play');
+  // Jam: desktop setelah hero, mobile dekat About
   const root=document.documentElement,about=$('.about'),mob=matchMedia('(max-width:800px)');
   const hdr=()=>root.classList.toggle('hdr-on',mob.matches?about.getBoundingClientRect().top<innerHeight*.25:scrollY>Math.min(80,innerHeight*.1));
   addEventListener('scroll',hdr,{passive:true});addEventListener('resize',hdr);hdr();
@@ -171,7 +173,7 @@ export function initSite() {
    if(RM)fin(true);
    else{const t0=performance.now()+450,D=T.length*S;
     const tick=()=>{if(!live)return;const e=performance.now()-t0;if(e>=D)return fin();tn.textContent=T.slice(0,Math.max(0,Math.floor(e/S)));requestAnimationFrame(tick)};
-    requestAnimationFrame(tick);setTimeout(()=>{if(live)fin()},D+2500)}}
+    cur.classList.add('live');requestAnimationFrame(tick);setTimeout(()=>{if(live)fin()},D+2500)}}
 
   // Hero
   if(RM)return;

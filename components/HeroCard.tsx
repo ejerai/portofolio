@@ -188,7 +188,6 @@ function compileShader(gl: WebGLRenderingContext, type: number, src: string): We
 function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.crossOrigin = "anonymous";
     img.onload = () => resolve(img);
     img.onerror = reject;
     img.src = src;
@@ -394,30 +393,63 @@ export default function HeroCard() {
       isVisible = true;
     }
 
-    Promise.all([
-      loadImage("/gmi/hero-monas-day.jpg"),
-      loadImage("/gmi/hero-monas-night.jpg"),
-    ])
-      .then(([dayImg, nightImg]) => {
+    // Muat gambar yang dibutuhkan dulu, yang satunya menyusul saat idle
+    const urls = { day: "/gmi/hero-monas-day.webp", night: "/gmi/hero-monas-night.webp" };
+    const primary = isJakartaNight() ? "night" : "day";
+    const other = primary === "day" ? "night" : "day";
+    const blank = document.createElement("canvas");
+    blank.width = 1;
+    blank.height = 1;
+
+    const setTexture = (unit: number, source: TexImageSource) => {
+      const tex = textures[unit];
+      if (!tex) {
+        textures[unit] = createTexture(gl, unit, source);
+        return;
+      }
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    };
+    const applyDay = (img: HTMLImageElement) => {
+      setTexture(0, img);
+      setTexture(2, buildSkyMaskCanvas(img));
+    };
+    const applyNight = (img: HTMLImageElement) => setTexture(1, img);
+
+    loadImage(urls[primary])
+      .then((img) => {
         if (disposed) return;
-        texW = dayImg.naturalWidth || 1376;
-        texH = dayImg.naturalHeight || 768;
+        texW = img.naturalWidth || 1376;
+        texH = img.naturalHeight || 768;
 
-        const maskCanvas = buildSkyMaskCanvas(dayImg);
-
-        textures.push(
-          createTexture(gl, 0, dayImg),
-          createTexture(gl, 1, nightImg),
-          createTexture(gl, 2, maskCanvas)
-        );
+        if (primary === "day") {
+          applyDay(img);
+          setTexture(1, img);
+        } else {
+          applyNight(img);
+          setTexture(0, img);
+          setTexture(2, blank);
+        }
 
         setGlReady(true);
         if (isVisible) {
           rafId = window.requestAnimationFrame(renderFrame);
         }
+
+        const later = () =>
+          loadImage(urls[other])
+            .then((o) => {
+              if (disposed) return;
+              if (other === "day") applyDay(o);
+              else applyNight(o);
+            })
+            .catch(() => {});
+        const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+        if (ric) ric.call(window, later, { timeout: 2500 });
+        else window.setTimeout(later, 800);
       })
-      .catch(() => {
-      });
+      .catch(() => {});
 
     return () => {
       disposed = true;
@@ -456,14 +488,14 @@ export default function HeroCard() {
       >
         <div className="jm-media" aria-hidden="true">
           <img
-            src="/gmi/hero-monas-day.jpg"
+            src="/gmi/hero-monas-day.webp"
             alt=""
             className={`jm-photo ${mode === "day" ? "on" : ""}`}
             decoding="async"
             fetchPriority="high"
           />
           <img
-            src="/gmi/hero-monas-night.jpg"
+            src="/gmi/hero-monas-night.webp"
             alt=""
             className={`jm-photo ${mode === "night" ? "on" : ""}`}
             decoding="async"
@@ -525,8 +557,8 @@ export default function HeroCard() {
                     />
                   </svg>
                 )}
-                <span className="jm-time" suppressHydrationWarning>
-                  {time || "--:--"}
+                <span className={`jm-time${time ? "" : " jm-wait"}`} suppressHydrationWarning>
+                  {time || "12:00 PM"}
                 </span>
                 <span className="jm-city">Jakarta, Indonesia</span>
               </div>

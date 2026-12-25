@@ -688,3 +688,8 @@ html.hdr-on .nmx{opacity:0;transform:translateY(-12px)}
 html.hdr-on .ckx{opacity:1;transform:none}
 @media(max-width:800px){.top{position:fixed}.nmx{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.clocks>*{transition:opacity .2s}.nmx,.ckx{transform:none!important}.tcur{animation:none}}
+
+/* pemuatan halus */
+.jm-time{transition:opacity .3s ease}
+.jm-time.jm-wait{opacity:0}
+.tcur:not(.live){visibility:hidden}

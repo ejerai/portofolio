@@ -6,7 +6,7 @@ export default function About() {
     <section className="dark about">
       <div className="wrap">
         <figure>
-          <div className="ph"><img id="aimg" src={about.image} alt={about.alt} /></div>
+          <div className="ph"><img id="aimg" src={about.image} alt={about.alt} loading="lazy" decoding="async" /></div>
           <figcaption>{about.caption}</figcaption>
         </figure>
         <div className="txt">

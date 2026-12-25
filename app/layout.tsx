@@ -1,4 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource/inter/latin-300.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -114,10 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono&family=Caveat:wght@700&display=swap" rel="stylesheet" />
-        <noscript><style>{".w{clip-path:none!important}.nm path,.arr path{stroke-dashoffset:0!important}"}</style></noscript>
+        <noscript><style>{".w{clip-path:none!important}.arr path{stroke-dashoffset:0!important}"}</style></noscript>
       </head>
       <body>
         {children}
